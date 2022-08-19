@@ -1,0 +1,1574 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{8E33AB62-148F-445B-AAB3-ED6049EFB777}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HRMWebApp</RootNamespace>
+    <AssemblyName>HRMWebApp</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=8.1.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.8.1.1\lib\net461\AutoMapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Iesi.Collections">
+      <HintPath>..\packages\Iesi.Collections.4.0.0.4000\lib\net40\Iesi.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics.Excel.v7.1, Version=7.1.20071.40, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\Infragistics.Excel.v7.1.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics45.WebUI.Documents.Excel.v13.1, Version=13.1.20131.1012, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\Infragistics45.WebUI.Documents.Excel.v13.1.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.1.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.2.1.2\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.1.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.SystemWeb.2.1.2\lib\net45\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.3.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies">
+      <HintPath>dll\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=7.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate">
+      <HintPath>..\packages\NHibernate.4.0.3.4000\lib\net40\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Web.Cors">
+      <HintPath>dll\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Cors">
+      <HintPath>dll\System.Web.Http.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost">
+      <HintPath>dll\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.0\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.0\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.0\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="app\app.js" />
+    <Content Include="app\components\CanCuPhapLy\CanCuPhapLy.Details.html" />
+    <Content Include="app\components\CanCuPhapLy\CanCuPhapLyController.js" />
+    <Content Include="app\components\CanCuPhapLy\CanCuPhapLyService.js" />
+    <Content Include="app\components\CanCuPhapLy\CanCuPhapLy.html" />
+    <Content Include="app\components\DonVi\DonViController.js" />
+    <Content Include="app\components\KyDanhGia\BoTieuChiKy.html" />
+    <Content Include="app\components\DonVi\DonViService.js" />
+    <Content Include="app\components\QuanLyDanhGia\QuanLyDanhGia.BoTieuChi.html" />
+    <Content Include="app\components\QuanLyDanhGia\QuanLyDanhGia.Detail.html" />
+    <Content Include="app\components\QuanLyDanhGia\QuanLyDanhGia.html" />
+    <Content Include="app\components\QuanLyDanhGia\QuanLyDanhGia.KyDanhGia.Detail.html" />
+    <Content Include="app\components\QuanLyDanhGia\QuanLyDanhGiaController.js" />
+    <Content Include="app\components\QuanLyDanhGia\QuanLyDanhGiaService.js" />
+    <Content Include="app\components\Layout\Default.html" />
+    <Content Include="app\components\Layout\LayoutController.js" />
+    <Content Include="app\components\Layout\LayoutService.js" />
+    <Content Include="app\components\Layout\Header.html" />
+    <Content Include="app\components\Layout\ChangePassword.html" />
+    <Content Include="app\components\ThongKe\BoTieuChi.html" />
+    <Content Include="app\components\ThongKe\ThongKeKyDanhGiaController.js" />
+    <Content Include="app\components\ThongKe\KyDanhGia.html" />
+    <Content Include="app\components\ThongKe\ThongKeController.js" />
+    <Content Include="app\components\ThongKe\ThongKeService.js" />
+    <Content Include="app\components\ThongKe\ThongKe.html" />
+    <Content Include="app\components\WebUser\WebUser.Detail.html" />
+    <Content Include="app\components\WebUser\WebUser.html" />
+    <Content Include="app\components\WebUser\WebUserController.js" />
+    <Content Include="app\components\WebUser\WebUserService.js" />
+    <Content Include="app\components\KyDanhGia\KyDanhGia.Detail.html" />
+    <Content Include="app\components\QuanLyMenu\detail.html" />
+    <Content Include="app\components\QuanLyMenu\detail_webGroup.html" />
+    <Content Include="app\components\QuanLyMenu\display.html" />
+    <Content Include="app\components\QuanLyMenu\manage.html" />
+    <Content Include="app\components\QuanLyMenu\manage_webGroup.html" />
+    <Content Include="app\components\QuanLyMenu\QuanLyMenuController.js" />
+    <Content Include="app\components\QuanLyMenu\QuanLyMenuService.js" />
+    <Content Include="app\components\KyDanhGia\KyDanhGia.html" />
+    <Content Include="app\components\KyDanhGia\KyDanhGiaController.js" />
+    <Content Include="app\components\KyDanhGia\KyDanhGiaService.js" />
+    <Content Include="app\components\DanhGia\DanhGia.html" />
+    <Content Include="app\components\DanhGia\DanhGiaController.js" />
+    <Content Include="app\components\DanhGia\DanhGiaService.js" />
+    <Content Include="app\components\BoTieuChi\BoTieuChi.html" />
+    <Content Include="app\components\BoTieuChi\BoTieuChiController.js" />
+    <Content Include="app\components\BoTieuChi\BoTieuChiService.js" />
+    <Content Include="app\components\NoiDungTieuChi\NoiDungTieuChi.Detail.html" />
+    <Content Include="app\components\NoiDungTieuChi\NoiDungTieuChi.html" />
+    <Content Include="app\components\NoiDungTieuChi\NoiDungTieuChiController.js" />
+    <Content Include="app\components\NoiDungTieuChi\NoiDungTieuChiService.js" />
+    <Content Include="app\components\NhomTieuChi\NhomTieuChi.html" />
+    <Content Include="app\components\NhomTieuChi\NhomTieuChiController.js" />
+    <Content Include="app\components\NhomTieuChi\NhomTieuChiService.js" />
+    <Content Include="app\components\TieuChi\TieuChi.html" />
+    <Content Include="app\components\TieuChi\TieuChiController.js" />
+    <Content Include="app\components\TieuChi\TieuChiService.js" />
+    <Content Include="app\directives\ckeditorDirectives.js" />
+    <Content Include="app\directives\directives.js" />
+    <Content Include="app\main.js" />
+    <Content Include="app\shell.html" />
+    <Content Include="assets\css\4095-rtl.min.css" />
+    <Content Include="assets\css\4095.min.css" />
+    <Content Include="assets\css\animate.min.css" />
+    <Content Include="assets\css\beyond-rtl.min.css" />
+    <Content Include="assets\css\beyond.min.css" />
+    <Content Include="assets\css\bootstrap-datetimepicker-standalone.min.css" />
+    <Content Include="assets\css\bootstrap-datetimepicker.min.css" />
+    <Content Include="assets\css\bootstrap-multiselect.css" />
+    <Content Include="assets\css\bootstrap-rtl.min.css" />
+    <Content Include="assets\css\bootstrap.min.css" />
+    <Content Include="assets\css\custom.css" />
+    <Content Include="assets\css\dataTables.bootstrap.css" />
+    <Content Include="assets\css\demo.min.css" />
+    <Content Include="assets\css\font-awesome.min.css" />
+    <Content Include="assets\css\img\select2-spinner.gif" />
+    <Content Include="assets\css\img\tree-icons.png" />
+    <Content Include="assets\css\skins\azure.min.css" />
+    <Content Include="assets\css\skins\black.min.css" />
+    <Content Include="assets\css\skins\blue.min.css" />
+    <Content Include="assets\css\skins\darkblue.min.css" />
+    <Content Include="assets\css\skins\darkred.min.css" />
+    <Content Include="assets\css\skins\deepblue.min.css" />
+    <Content Include="assets\css\skins\gray.min.css" />
+    <Content Include="assets\css\skins\green.min.css" />
+    <Content Include="assets\css\skins\orange.min.css" />
+    <Content Include="assets\css\skins\pink.min.css" />
+    <Content Include="assets\css\skins\purple.min.css" />
+    <Content Include="assets\css\skins\teal.min.css" />
+    <Content Include="assets\css\typicons.min.css" />
+    <Content Include="assets\css\weather-icons.min.css" />
+    <Content Include="assets\img\attach-blue.png" />
+    <Content Include="assets\img\attach-green.png" />
+    <Content Include="assets\img\attach-red.png" />
+    <Content Include="assets\img\attach-yellow.png" />
+    <Content Include="assets\img\avatars\adam-jansen.jpg" />
+    <Content Include="assets\img\avatars\bing.png" />
+    <Content Include="assets\img\avatars\divyia.jpg" />
+    <Content Include="assets\img\avatars\Javi-Jimenez.jpg" />
+    <Content Include="assets\img\avatars\John-Smith.jpg" />
+    <Content Include="assets\img\avatars\Matt-Cheuvront.jpg" />
+    <Content Include="assets\img\avatars\Nicolai-Larson.jpg" />
+    <Content Include="assets\img\avatars\Osvaldus-Valutis.jpg" />
+    <Content Include="assets\img\avatars\Sergey-Azovskiy.jpg" />
+    <Content Include="assets\img\avatars\Stephanie-Walter.jpg" />
+    <Content Include="assets\img\favicon.png" />
+    <Content Include="assets\img\jquery.minicolors.png" />
+    <Content Include="assets\img\logo-inverted.png" />
+    <Content Include="assets\img\logo-rtl.png" />
+    <Content Include="assets\img\logo.png" />
+    <Content Include="assets\img\sort_asc.png" />
+    <Content Include="assets\img\sort_asc_disabled.png" />
+    <Content Include="assets\img\sort_both.png" />
+    <Content Include="assets\img\sort_desc.png" />
+    <Content Include="assets\img\sort_desc_disabled.png" />
+    <Content Include="assets\img\temp1.png" />
+    <Content Include="assets\js\beyond.js" />
+    <Content Include="assets\js\beyond.min.js" />
+    <Content Include="assets\js\bootbox\bootbox.js" />
+    <Content Include="assets\js\bootstrap.min.js" />
+    <Content Include="assets\js\charts\chartjs\Chart.js" />
+    <Content Include="assets\js\charts\chartjs\chartjs-init.js" />
+    <Content Include="assets\js\charts\easypiechart\easypiechart-init.js" />
+    <Content Include="assets\js\charts\easypiechart\jquery.easypiechart.js" />
+    <Content Include="assets\js\charts\flot\flot-init.js" />
+    <Content Include="assets\js\charts\flot\jquery.flot.crosshair.js" />
+    <Content Include="assets\js\charts\flot\jquery.flot.js" />
+    <Content Include="assets\js\charts\flot\jquery.flot.orderBars.js" />
+    <Content Include="assets\js\charts\flot\jquery.flot.pie.js" />
+    <Content Include="assets\js\charts\flot\jquery.flot.resize.js" />
+    <Content Include="assets\js\charts\flot\jquery.flot.selection.js" />
+    <Content Include="assets\js\charts\flot\jquery.flot.stack.js" />
+    <Content Include="assets\js\charts\flot\jquery.flot.time.js" />
+    <Content Include="assets\js\charts\flot\jquery.flot.tooltip.js" />
+    <Content Include="assets\js\charts\morris\morris-init.js" />
+    <Content Include="assets\js\charts\morris\morris.js" />
+    <Content Include="assets\js\charts\morris\raphael-2.0.2.min.js" />
+    <Content Include="assets\js\charts\sparkline\jquery.sparkline.js" />
+    <Content Include="assets\js\charts\sparkline\sparkline-init.js" />
+    <Content Include="assets\js\colorpicker\jquery.minicolors.js" />
+    <Content Include="assets\js\datatable\datatables-init.js" />
+    <Content Include="assets\js\datatable\dataTables.bootstrap.min.js" />
+    <Content Include="assets\js\datatable\dataTables.tableTools.min.js" />
+    <Content Include="assets\js\datatable\jquery.dataTables.min.js" />
+    <Content Include="assets\js\datatable\ZeroClipboard.js" />
+    <Content Include="assets\js\datetime\bootstrap-datepicker.js" />
+    <Content Include="assets\js\datetime\bootstrap-timepicker.js" />
+    <Content Include="assets\js\datetime\daterangepicker.js" />
+    <Content Include="assets\js\datetime\moment.js" />
+    <Content Include="assets\js\editors\summernote\summernote.js" />
+    <Content Include="assets\js\editors\wysiwyg\bootstrap-wysiwyg.js" />
+    <Content Include="assets\js\editors\wysiwyg\jquery.hotkeys.js" />
+    <Content Include="assets\js\editors\wysiwyg\prettify.js" />
+    <Content Include="assets\js\fuelux\spinner\fuelux.spinner.min.js" />
+    <Content Include="assets\js\fuelux\treeview\tree-custom.min.js" />
+    <Content Include="assets\js\fuelux\treeview\treeview-init.js" />
+    <Content Include="assets\js\fuelux\wizard\wizard-custom.js" />
+    <Content Include="assets\js\fullcalendar\fullcalendar.js" />
+    <Content Include="assets\js\jquery-2.0.3.min.js" />
+    <Content Include="assets\js\jquery-ui-1.10.4.custom.js" />
+    <Content Include="assets\js\knob\jquery.knob.js" />
+    <Content Include="assets\js\multiselect\bootstrap-multiselect.js" />
+    <Content Include="assets\js\nestable\jquery.nestable.min.js" />
+    <Content Include="assets\js\select2\select2.js" />
+    <Content Include="assets\js\skins.min.js" />
+    <Content Include="assets\js\slider\jQRangeSlider\jQAllRangeSliders-withRuler-min.js" />
+    <Content Include="assets\js\slider\jquery.nouislider.js" />
+    <Content Include="assets\js\slimscroll\jquery.slimscroll.min.js" />
+    <Content Include="assets\js\tagsinput\bootstrap-tagsinput.js" />
+    <Content Include="assets\js\textarea\jquery.autosize.js" />
+    <Content Include="assets\js\toastr\toastr.js" />
+    <Content Include="Components\ckeditor\adapters\jquery.js" />
+    <Content Include="Components\ckeditor\build-config.js" />
+    <Content Include="Components\ckeditor\ckeditor.js" />
+    <Content Include="Components\ckeditor\config.js" />
+    <Content Include="Components\ckeditor\contents.css" />
+    <Content Include="Components\ckeditor\lang\af.js" />
+    <Content Include="Components\ckeditor\lang\ar.js" />
+    <Content Include="Components\ckeditor\lang\az.js" />
+    <Content Include="Components\ckeditor\lang\bg.js" />
+    <Content Include="Components\ckeditor\lang\bn.js" />
+    <Content Include="Components\ckeditor\lang\bs.js" />
+    <Content Include="Components\ckeditor\lang\ca.js" />
+    <Content Include="Components\ckeditor\lang\cs.js" />
+    <Content Include="Components\ckeditor\lang\cy.js" />
+    <Content Include="Components\ckeditor\lang\da.js" />
+    <Content Include="Components\ckeditor\lang\de-ch.js" />
+    <Content Include="Components\ckeditor\lang\de.js" />
+    <Content Include="Components\ckeditor\lang\el.js" />
+    <Content Include="Components\ckeditor\lang\en-au.js" />
+    <Content Include="Components\ckeditor\lang\en-ca.js" />
+    <Content Include="Components\ckeditor\lang\en-gb.js" />
+    <Content Include="Components\ckeditor\lang\en.js" />
+    <Content Include="Components\ckeditor\lang\eo.js" />
+    <Content Include="Components\ckeditor\lang\es-mx.js" />
+    <Content Include="Components\ckeditor\lang\es.js" />
+    <Content Include="Components\ckeditor\lang\et.js" />
+    <Content Include="Components\ckeditor\lang\eu.js" />
+    <Content Include="Components\ckeditor\lang\fa.js" />
+    <Content Include="Components\ckeditor\lang\fi.js" />
+    <Content Include="Components\ckeditor\lang\fo.js" />
+    <Content Include="Components\ckeditor\lang\fr-ca.js" />
+    <Content Include="Components\ckeditor\lang\fr.js" />
+    <Content Include="Components\ckeditor\lang\gl.js" />
+    <Content Include="Components\ckeditor\lang\gu.js" />
+    <Content Include="Components\ckeditor\lang\he.js" />
+    <Content Include="Components\ckeditor\lang\hi.js" />
+    <Content Include="Components\ckeditor\lang\hr.js" />
+    <Content Include="Components\ckeditor\lang\hu.js" />
+    <Content Include="Components\ckeditor\lang\id.js" />
+    <Content Include="Components\ckeditor\lang\is.js" />
+    <Content Include="Components\ckeditor\lang\it.js" />
+    <Content Include="Components\ckeditor\lang\ja.js" />
+    <Content Include="Components\ckeditor\lang\ka.js" />
+    <Content Include="Components\ckeditor\lang\km.js" />
+    <Content Include="Components\ckeditor\lang\ko.js" />
+    <Content Include="Components\ckeditor\lang\ku.js" />
+    <Content Include="Components\ckeditor\lang\lt.js" />
+    <Content Include="Components\ckeditor\lang\lv.js" />
+    <Content Include="Components\ckeditor\lang\mk.js" />
+    <Content Include="Components\ckeditor\lang\mn.js" />
+    <Content Include="Components\ckeditor\lang\ms.js" />
+    <Content Include="Components\ckeditor\lang\nb.js" />
+    <Content Include="Components\ckeditor\lang\nl.js" />
+    <Content Include="Components\ckeditor\lang\no.js" />
+    <Content Include="Components\ckeditor\lang\oc.js" />
+    <Content Include="Components\ckeditor\lang\pl.js" />
+    <Content Include="Components\ckeditor\lang\pt-br.js" />
+    <Content Include="Components\ckeditor\lang\pt.js" />
+    <Content Include="Components\ckeditor\lang\ro.js" />
+    <Content Include="Components\ckeditor\lang\ru.js" />
+    <Content Include="Components\ckeditor\lang\si.js" />
+    <Content Include="Components\ckeditor\lang\sk.js" />
+    <Content Include="Components\ckeditor\lang\sl.js" />
+    <Content Include="Components\ckeditor\lang\sq.js" />
+    <Content Include="Components\ckeditor\lang\sr-latn.js" />
+    <Content Include="Components\ckeditor\lang\sr.js" />
+    <Content Include="Components\ckeditor\lang\sv.js" />
+    <Content Include="Components\ckeditor\lang\th.js" />
+    <Content Include="Components\ckeditor\lang\tr.js" />
+    <Content Include="Components\ckeditor\lang\tt.js" />
+    <Content Include="Components\ckeditor\lang\ug.js" />
+    <Content Include="Components\ckeditor\lang\uk.js" />
+    <Content Include="Components\ckeditor\lang\vi.js" />
+    <Content Include="Components\ckeditor\lang\zh-cn.js" />
+    <Content Include="Components\ckeditor\lang\zh.js" />
+    <Content Include="Components\ckeditor\plugins\about\dialogs\about.js" />
+    <Content Include="Components\ckeditor\plugins\about\dialogs\hidpi\logo_ckeditor.png" />
+    <Content Include="Components\ckeditor\plugins\about\dialogs\logo_ckeditor.png" />
+    <Content Include="Components\ckeditor\plugins\clipboard\dialogs\paste.js" />
+    <Content Include="Components\ckeditor\plugins\dialog\dialogDefinition.js" />
+    <Content Include="Components\ckeditor\plugins\dialog\styles\dialog.css" />
+    <Content Include="Components\ckeditor\plugins\icons.png" />
+    <Content Include="Components\ckeditor\plugins\icons_hidpi.png" />
+    <Content Include="Components\ckeditor\plugins\link\dialogs\anchor.js" />
+    <Content Include="Components\ckeditor\plugins\link\dialogs\link.js" />
+    <Content Include="Components\ckeditor\plugins\link\images\anchor.png" />
+    <Content Include="Components\ckeditor\plugins\link\images\hidpi\anchor.png" />
+    <Content Include="Components\ckeditor\samples\css\samples.css" />
+    <Content Include="Components\ckeditor\samples\img\github-top.png" />
+    <Content Include="Components\ckeditor\samples\img\header-bg.png" />
+    <Content Include="Components\ckeditor\samples\img\header-separator.png" />
+    <Content Include="Components\ckeditor\samples\img\logo.png" />
+    <Content Include="Components\ckeditor\samples\img\logo.svg" />
+    <Content Include="Components\ckeditor\samples\img\navigation-tip.png" />
+    <Content Include="Components\ckeditor\samples\index.html" />
+    <Content Include="Components\ckeditor\samples\js\sample.js" />
+    <Content Include="Components\ckeditor\samples\js\sf.js" />
+    <Content Include="Components\ckeditor\samples\old\ajax.html" />
+    <Content Include="Components\ckeditor\samples\old\api.html" />
+    <Content Include="Components\ckeditor\samples\old\appendto.html" />
+    <Content Include="Components\ckeditor\samples\old\assets\inlineall\logo.png" />
+    <Content Include="Components\ckeditor\samples\old\assets\outputxhtml\outputxhtml.css" />
+    <Content Include="Components\ckeditor\samples\old\assets\posteddata.php" />
+    <Content Include="Components\ckeditor\samples\old\assets\sample.jpg" />
+    <Content Include="Components\ckeditor\samples\old\assets\uilanguages\languages.js" />
+    <Content Include="Components\ckeditor\samples\old\datafiltering.html" />
+    <Content Include="Components\ckeditor\samples\old\dialog\assets\my_dialog.js" />
+    <Content Include="Components\ckeditor\samples\old\dialog\dialog.html" />
+    <Content Include="Components\ckeditor\samples\old\divreplace.html" />
+    <Content Include="Components\ckeditor\samples\old\enterkey\enterkey.html" />
+    <Content Include="Components\ckeditor\samples\old\index.html" />
+    <Content Include="Components\ckeditor\samples\old\inlineall.html" />
+    <Content Include="Components\ckeditor\samples\old\inlinebycode.html" />
+    <Content Include="Components\ckeditor\samples\old\inlinetextarea.html" />
+    <Content Include="Components\ckeditor\samples\old\jquery.html" />
+    <Content Include="Components\ckeditor\samples\old\readonly.html" />
+    <Content Include="Components\ckeditor\samples\old\replacebyclass.html" />
+    <Content Include="Components\ckeditor\samples\old\replacebycode.html" />
+    <Content Include="Components\ckeditor\samples\old\sample.css" />
+    <Content Include="Components\ckeditor\samples\old\sample.js" />
+    <Content Include="Components\ckeditor\samples\old\sample_posteddata.php" />
+    <Content Include="Components\ckeditor\samples\old\tabindex.html" />
+    <Content Include="Components\ckeditor\samples\old\toolbar\toolbar.html" />
+    <Content Include="Components\ckeditor\samples\old\uicolor.html" />
+    <Content Include="Components\ckeditor\samples\old\uilanguages.html" />
+    <Content Include="Components\ckeditor\samples\old\wysiwygarea\fullpage.html" />
+    <Content Include="Components\ckeditor\samples\old\xhtmlstyle.html" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\css\fontello.css" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\font\fontello.svg" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\font\LICENSE.txt" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\index.html" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\js\abstracttoolbarmodifier.js" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\js\fulltoolbareditor.js" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\js\toolbarmodifier.js" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\js\toolbartextmodifier.js" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.css" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.js" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\lib\codemirror\javascript.js" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\lib\codemirror\neo.css" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.css" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.js" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\dialog.css" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\dialog_ie.css" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\dialog_ie8.css" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\dialog_iequirks.css" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\editor.css" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\editor_gecko.css" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\editor_ie.css" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\editor_ie8.css" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\editor_iequirks.css" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\icons.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\icons_hidpi.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\arrow.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\close.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\hidpi\close.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\hidpi\lock-open.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\hidpi\lock.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\hidpi\refresh.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\lock-open.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\lock.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\refresh.png" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\images\spinner.gif" />
+    <Content Include="Components\ckeditor\styles.js" />
+    <Content Include="Components\ckeditor\vendor\promise.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\angularjs.html" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\basic-plus.html" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\basic.html" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\bower-version-update.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\cors\postmessage.html" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\cors\result.html" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\css\demo-ie8.css" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\css\demo.css" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\css\jquery.fileupload-noscript.css" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\css\jquery.fileupload-ui-noscript.css" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\css\jquery.fileupload-ui.css" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\css\jquery.fileupload.css" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\css\style.css" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\img\loading.gif" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\img\progressbar.gif" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\index.html" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\jquery-ui.html" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\app.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\cors\jquery.postmessage-transport.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\cors\jquery.xdr-transport.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.fileupload-angular.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.fileupload-audio.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.fileupload-image.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.fileupload-jquery-ui.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.fileupload-process.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.fileupload-ui.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.fileupload-validate.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.fileupload-video.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.fileupload.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\jquery.iframe-transport.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\main.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\js\vendor\jquery.ui.widget.js" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\LICENSE.txt" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\gae-go\static\favicon.ico" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\gae-go\static\robots.txt" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\gae-python\static\favicon.ico" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\gae-python\static\robots.txt" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\php\index.php" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\php\UploadHandler.php" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\test\index.html" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\test\test.js" />
+    <Content Include="Scripts\uploadfile\angular-file-upload.min.js" />
+    <Content Include="Scripts\uploadfile\ng-file-upload-all.min.js" />
+    <Content Include="Scripts\uploadfile\ng-file-upload-shim.min.js" />
+    <Content Include="Scripts\uploadfile\ng-file-upload.min.js" />
+    <Content Include="assets\js\validation\bootstrapValidator.js" />
+    <Content Include="assets\sound\alert.mp3" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\external\jquery\jquery.js" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-bg_diagonals-thick_18_b81900_40x40.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-bg_diagonals-thick_20_666666_40x40.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-bg_flat_10_000000_40x100.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-bg_glass_100_f6f6f6_1x400.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-bg_glass_100_fdf5ce_1x400.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-bg_gloss-wave_35_f6a828_500x100.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-bg_highlight-soft_100_eeeeee_1x100.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-bg_highlight-soft_75_ffe45c_1x100.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-icons_222222_256x240.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-icons_228ef1_256x240.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-icons_ef8c08_256x240.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-icons_ffd27a_256x240.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\index.html" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\jquery-ui.css" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\jquery-ui.js" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\jquery-ui.min.css" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\jquery-ui.min.js" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\jquery-ui.structure.css" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\jquery-ui.structure.min.css" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\jquery-ui.theme.css" />
+    <Content Include="Components\jquery-ui-1.11.1.custom\jquery-ui.theme.min.css" />
+    <Content Include="Components\jqwidgets\images\backgroundTop.png" />
+    <Content Include="Components\jqwidgets\images\backImage.png" />
+    <Content Include="Components\jqwidgets\images\bg_black.png" />
+    <Content Include="Components\jqwidgets\images\bg_blackhover.png" />
+    <Content Include="Components\jqwidgets\images\bg_blackhover_horizontal.png" />
+    <Content Include="Components\jqwidgets\images\bg_blackpressed.png" />
+    <Content Include="Components\jqwidgets\images\bg_blackpressed_horizontal.png" />
+    <Content Include="Components\jqwidgets\images\bg_black_horizontal.png" />
+    <Content Include="Components\jqwidgets\images\bg_blueenergy.png" />
+    <Content Include="Components\jqwidgets\images\bg_darkblue.png" />
+    <Content Include="Components\jqwidgets\images\bg_darkbluehover.png" />
+    <Content Include="Components\jqwidgets\images\bg_darkbluepressed.png" />
+    <Content Include="Components\jqwidgets\images\blackbackground.png" />
+    <Content Include="Components\jqwidgets\images\black_gradient.png" />
+    <Content Include="Components\jqwidgets\images\check_black.png" />
+    <Content Include="Components\jqwidgets\images\check_blue.png" />
+    <Content Include="Components\jqwidgets\images\check_blue_indeterminate.png" />
+    <Content Include="Components\jqwidgets\images\check_disabled.png" />
+    <Content Include="Components\jqwidgets\images\check_indeterminate_black.png" />
+    <Content Include="Components\jqwidgets\images\check_indeterminate_disabled.png" />
+    <Content Include="Components\jqwidgets\images\check_indeterminate_white.png" />
+    <Content Include="Components\jqwidgets\images\check_lightblue.png" />
+    <Content Include="Components\jqwidgets\images\check_lightblue_indeterminate.png" />
+    <Content Include="Components\jqwidgets\images\check_white.png" />
+    <Content Include="Components\jqwidgets\images\close.png" />
+    <Content Include="Components\jqwidgets\images\close_blue.png" />
+    <Content Include="Components\jqwidgets\images\close_white.png" />
+    <Content Include="Components\jqwidgets\images\colorpicker\bar-hue.png" />
+    <Content Include="Components\jqwidgets\images\colorpicker\bar-saturation.png" />
+    <Content Include="Components\jqwidgets\images\colorpicker\map-hue.png" />
+    <Content Include="Components\jqwidgets\images\colorpicker\map-saturation-overlay.png" />
+    <Content Include="Components\jqwidgets\images\colorpicker\map-saturation.png" />
+    <Content Include="Components\jqwidgets\images\colorpicker\ReadMe.txt" />
+    <Content Include="Components\jqwidgets\images\crosshair-white.png" />
+    <Content Include="Components\jqwidgets\images\crosshair.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ReadMe.txt" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-bg_flat_30_cccccc_40x100.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-bg_flat_50_5c5c5c_40x100.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-bg_glass_20_555555_1x400.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-bg_glass_40_0078a3_1x400.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-bg_glass_40_ffc73d_1x400.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-bg_gloss-wave_25_333333_500x100.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-bg_highlight-soft_80_eeeeee_1x100.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-bg_inset-soft_25_000000_1x100.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-bg_inset-soft_30_f58400_1x100.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-icons_222222_256x240.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-icons_4b8e0b_256x240.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-icons_a83300_256x240.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-icons_cccccc_256x240.png" />
+    <Content Include="Components\jqwidgets\images\darkness\ui-icons_ffffff_256x240.png" />
+    <Content Include="Components\jqwidgets\images\darkred_gradient.png" />
+    <Content Include="Components\jqwidgets\images\drag.png" />
+    <Content Include="Components\jqwidgets\images\dragcancel.png" />
+    <Content Include="Components\jqwidgets\images\filter.png" />
+    <Content Include="Components\jqwidgets\images\html_editor.png" />
+    <Content Include="Components\jqwidgets\images\icon-calendar-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-calendar.png" />
+    <Content Include="Components\jqwidgets\images\icon-cancel-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-cancel.png" />
+    <Content Include="Components\jqwidgets\images\icon-delete-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-delete.png" />
+    <Content Include="Components\jqwidgets\images\icon-down-blue.png" />
+    <Content Include="Components\jqwidgets\images\icon-down-transparent.png" />
+    <Content Include="Components\jqwidgets\images\icon-down-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-down.png" />
+    <Content Include="Components\jqwidgets\images\icon-edit-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-edit.png" />
+    <Content Include="Components\jqwidgets\images\icon-first-blue.png" />
+    <Content Include="Components\jqwidgets\images\icon-first-transparent.png" />
+    <Content Include="Components\jqwidgets\images\icon-first-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-first.png" />
+    <Content Include="Components\jqwidgets\images\icon-last-blue.png" />
+    <Content Include="Components\jqwidgets\images\icon-last-transparent.png" />
+    <Content Include="Components\jqwidgets\images\icon-last-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-last.png" />
+    <Content Include="Components\jqwidgets\images\icon-left-blue.png" />
+    <Content Include="Components\jqwidgets\images\icon-left-transparent.png" />
+    <Content Include="Components\jqwidgets\images\icon-left-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-left.png" />
+    <Content Include="Components\jqwidgets\images\icon-menu-minimized-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-menu-minimized.png" />
+    <Content Include="Components\jqwidgets\images\icon-right-blue.png" />
+    <Content Include="Components\jqwidgets\images\icon-right-transparent.png" />
+    <Content Include="Components\jqwidgets\images\icon-right-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-right.png" />
+    <Content Include="Components\jqwidgets\images\icon-save-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-save.png" />
+    <Content Include="Components\jqwidgets\images\icon-showpassword-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-showpassword.png" />
+    <Content Include="Components\jqwidgets\images\icon-up-blue.png" />
+    <Content Include="Components\jqwidgets\images\icon-up-transparent.png" />
+    <Content Include="Components\jqwidgets\images\icon-up-white.png" />
+    <Content Include="Components\jqwidgets\images\icon-up.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ReadMe.txt" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-bg_diagonals-small_0_aaaaaa_40x40.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-bg_diagonals-thick_15_444444_40x40.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-bg_diagonals-thick_95_ffdc2e_40x40.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-bg_glass_55_fbf5d0_1x400.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-bg_highlight-hard_30_285c00_1x100.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-bg_highlight-soft_33_3a8104_1x100.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-bg_highlight-soft_50_4eb305_1x100.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-bg_highlight-soft_60_4ca20b_1x100.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-bg_inset-soft_10_285c00_1x100.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-icons_4eb305_256x240.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-icons_72b42d_256x240.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Components\jqwidgets\images\le-frog\ui-icons_ffffff_256x240.png" />
+    <Content Include="Components\jqwidgets\images\lightness\icon-first.png" />
+    <Content Include="Components\jqwidgets\images\lightness\icon-last.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ReadMe.txt" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-bg_diagonals-thick_18_b81900_40x40.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-bg_diagonals-thick_20_666666_40x40.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-bg_flat_10_000000_40x100.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-bg_glass_100_f6f6f6_1x400.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-bg_glass_100_fdf5ce_1x400.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-bg_gloss-wave_35_f6a828_500x100.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-bg_highlight-soft_100_eeeeee_1x100.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-bg_highlight-soft_75_ffe45c_1x100.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-icons_222222_256x240.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-icons_228ef1_256x240.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-icons_ef8c08_256x240.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-icons_ffd27a_256x240.png" />
+    <Content Include="Components\jqwidgets\images\lightness\ui-icons_ffffff_256x240.png" />
+    <Content Include="Components\jqwidgets\images\loader.gif" />
+    <Content Include="Components\jqwidgets\images\menubutton.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-down-white.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-down.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-first-white.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-first.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-last-white.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-last.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-left-white.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-left.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-right - Copy.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-right-white.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-right.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-up-white.png" />
+    <Content Include="Components\jqwidgets\images\metro-icon-up.png" />
+    <Content Include="Components\jqwidgets\images\multi-arrow.gif" />
+    <Content Include="Components\jqwidgets\images\office-icon-down.png" />
+    <Content Include="Components\jqwidgets\images\office-icon-first.png" />
+    <Content Include="Components\jqwidgets\images\office-icon-last.png" />
+    <Content Include="Components\jqwidgets\images\office-icon-left.png" />
+    <Content Include="Components\jqwidgets\images\office-icon-right.png" />
+    <Content Include="Components\jqwidgets\images\office-icon-up.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ReadMe.txt" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-bg_flat_0_eeeeee_40x100.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-bg_flat_55_c0402a_40x100.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-bg_flat_55_eeeeee_40x100.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-bg_glass_100_f8f8f8_1x400.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-bg_glass_35_dddddd_1x400.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-bg_glass_60_eeeeee_1x400.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-bg_inset-hard_75_999999_1x100.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-bg_inset-soft_50_c9c9c9_1x100.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-icons_3383bb_256x240.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-icons_454545_256x240.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-icons_70b2e1_256x240.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-icons_999999_256x240.png" />
+    <Content Include="Components\jqwidgets\images\overcast\ui-icons_fbc856_256x240.png" />
+    <Content Include="Components\jqwidgets\images\plus.png" />
+    <Content Include="Components\jqwidgets\images\plus_white.png" />
+    <Content Include="Components\jqwidgets\images\pointer.png" />
+    <Content Include="Components\jqwidgets\images\rangebar_classic.png" />
+    <Content Include="Components\jqwidgets\images\rangebar_darkblue.png" />
+    <Content Include="Components\jqwidgets\images\rangebar_shinyblack.png" />
+    <Content Include="Components\jqwidgets\images\rangebar_summer.png" />
+    <Content Include="Components\jqwidgets\images\redmond\icon-first.png" />
+    <Content Include="Components\jqwidgets\images\redmond\icon-last.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ReadMe.txt" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-bg_flat_55_fbec88_40x100.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-bg_glass_75_d0e5f5_1x400.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-bg_glass_85_dfeffc_1x400.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-bg_gloss-wave_55_5c9ccc_500x100.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-bg_inset-hard_100_f5f8f9_1x100.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-bg_inset-hard_100_fcfdfd_1x100.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-icons_217bc0_256x240.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-icons_469bdd_256x240.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-icons_6da8d5_256x240.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-icons_d8e7f3_256x240.png" />
+    <Content Include="Components\jqwidgets\images\redmond\ui-icons_f9bd01_256x240.png" />
+    <Content Include="Components\jqwidgets\images\red_arrow_down.png" />
+    <Content Include="Components\jqwidgets\images\red_arrow_up.png" />
+    <Content Include="Components\jqwidgets\images\red_gradient.png" />
+    <Content Include="Components\jqwidgets\images\roundbg_check_black.png" />
+    <Content Include="Components\jqwidgets\images\roundbg_check_disabled.png" />
+    <Content Include="Components\jqwidgets\images\roundbg_check_indeterminate.png" />
+    <Content Include="Components\jqwidgets\images\roundbg_check_white.png" />
+    <Content Include="Components\jqwidgets\images\roundbg_classic_hover.png" />
+    <Content Include="Components\jqwidgets\images\roundbg_classic_normal.png" />
+    <Content Include="Components\jqwidgets\images\roundbg_disabled.png" />
+    <Content Include="Components\jqwidgets\images\search.png" />
+    <Content Include="Components\jqwidgets\images\search_white.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ReadMe.txt" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-icons_222222_256x240.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-icons_454545_256x240.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-icons_888888_256x240.png" />
+    <Content Include="Components\jqwidgets\images\smoothness\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Components\jqwidgets\images\sortasc.png" />
+    <Content Include="Components\jqwidgets\images\sortascbutton.png" />
+    <Content Include="Components\jqwidgets\images\sortdesc.png" />
+    <Content Include="Components\jqwidgets\images\sortdescbutton.png" />
+    <Content Include="Components\jqwidgets\images\sortremove.png" />
+    <Content Include="Components\jqwidgets\images\star.png" />
+    <Content Include="Components\jqwidgets\images\start\ReadMe.txt" />
+    <Content Include="Components\jqwidgets\images\start\ui-bg_flat_55_999999_40x100.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-bg_flat_75_aaaaaa_40x100.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-bg_glass_45_0078ae_1x400.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-bg_glass_55_f8da4e_1x400.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-bg_glass_75_79c9ec_1x400.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-bg_gloss-wave_45_e14f1c_500x100.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-bg_gloss-wave_50_6eac2c_500x100.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-bg_gloss-wave_75_2191c0_500x100.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-bg_inset-hard_100_fcfdfd_1x100.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-icons_0078ae_256x240.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-icons_056b93_256x240.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-icons_d8e7f3_256x240.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-icons_e0fdff_256x240.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-icons_f5e175_256x240.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-icons_f7a50d_256x240.png" />
+    <Content Include="Components\jqwidgets\images\start\ui-icons_fcd113_256x240.png" />
+    <Content Include="Components\jqwidgets\images\star_disabled.png" />
+    <Content Include="Components\jqwidgets\images\star_hover.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ReadMe.txt" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-bg_diagonals-medium_20_d34d17_40x40.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-bg_flat_30_cccccc_40x100.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-bg_flat_50_5c5c5c_40x100.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-bg_gloss-wave_45_817865_500x100.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-bg_gloss-wave_60_fece2f_500x100.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-bg_gloss-wave_70_ffdd57_500x100.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-bg_gloss-wave_90_fff9e5_500x100.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-bg_highlight-soft_100_feeebd_1x100.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-bg_inset-soft_30_ffffff_1x100.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-icons_3d3d3d_256x240.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-icons_bd7b00_256x240.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-icons_d19405_256x240.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-icons_eb990f_256x240.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-icons_ed9f26_256x240.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-icons_fadc7a_256x240.png" />
+    <Content Include="Components\jqwidgets\images\sunny\ui-icons_ffe180_256x240.png" />
+    <Content Include="Components\jqwidgets\images\tick.png" />
+    <Content Include="Components\jqwidgets\images\track_classic.png" />
+    <Content Include="Components\jqwidgets\images\track_darkblue.png" />
+    <Content Include="Components\jqwidgets\images\track_shinyblack.png" />
+    <Content Include="Components\jqwidgets\images\track_summer.png" />
+    <Content Include="Components\jqwidgets\images\wp_check_indeterminate_white.png" />
+    <Content Include="Components\jqwidgets\images\wp_check_white.png" />
+    <Content Include="Components\jqwidgets\jqx-all.js" />
+    <Content Include="Components\jqwidgets\jqx.base.css" />
+    <Content Include="Components\jqwidgets\jqx.darkBlue.css" />
+    <Content Include="Components\jqwidgets\jqxchart.core.js" />
+    <Content Include="Components\jqwidgets\jqxchart.js" />
+    <Content Include="Components\jqwidgets\jqxcore.js" />
+    <Content Include="Components\jqwidgets\jqxdata.export.js" />
+    <Content Include="Components\jqwidgets\jqxdata.js" />
+    <Content Include="Components\jqwidgets\jqxdraw.js" />
+    <Content Include="Components\jqwidgets\jqxknockout.js" />
+    <Content Include="Components\jqwidgets\jqxmenu.js" />
+    <Content Include="Components\kendo\angular.min.js" />
+    <Content Include="Components\kendo\jquery.min.js" />
+    <Content Include="Components\kendo\kendo.all.min.js" />
+    <Content Include="Components\kendo\kendo.angular.min.js" />
+    <Content Include="Components\kendo\kendo.common.min.css" />
+    <Content Include="Components\kendo\kendo.culture.vi-VN.min.js" />
+    <Content Include="Components\kendo\kendo.default-v2.min.css" />
+    <Content Include="Components\kendo\kendo.metro.min.css" />
+    <Content Include="Components\kendo\kendo.web.min.js" />
+    <Content Include="Components\kendo\Metro\editor.png" />
+    <Content Include="Components\kendo\Metro\imagebrowser.png" />
+    <Content Include="Components\kendo\Metro\indeterminate.gif" />
+    <Content Include="Components\kendo\Metro\loading-image.gif" />
+    <Content Include="Components\kendo\Metro\loading.gif" />
+    <Content Include="Components\kendo\Metro\loading_2x.gif" />
+    <Content Include="Components\kendo\Metro\markers.png" />
+    <Content Include="Components\kendo\Metro\markers_2x.png" />
+    <Content Include="Components\kendo\Metro\slider-h.gif" />
+    <Content Include="Components\kendo\Metro\slider-v.gif" />
+    <Content Include="Components\kendo\Metro\sprite.png" />
+    <Content Include="Components\kendo\Metro\sprite_2x.png" />
+    <Content Include="Components\kendo\Metro\sprite_kpi.png" />
+    <Content Include="Components\kendo\Metro\sprite_kpi_2x.png" />
+    <Content Include="Components\pdfjs\build\pdf.js" />
+    <Content Include="Components\pdfjs\build\pdf.worker.js" />
+    <Content Include="Components\pdfjs\LICENSE" />
+    <Content Include="Components\pdfjs\web\cmaps\78-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\78-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\78-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\78-RKSJ-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\78-RKSJ-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\78-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\78ms-RKSJ-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\78ms-RKSJ-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\83pv-RKSJ-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\90ms-RKSJ-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\90ms-RKSJ-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\90msp-RKSJ-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\90msp-RKSJ-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\90pv-RKSJ-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\90pv-RKSJ-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Add-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Add-RKSJ-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Add-RKSJ-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Add-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-CNS1-0.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-CNS1-1.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-CNS1-2.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-CNS1-3.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-CNS1-4.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-CNS1-5.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-CNS1-6.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-CNS1-UCS2.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-GB1-0.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-GB1-1.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-GB1-2.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-GB1-3.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-GB1-4.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-GB1-5.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-GB1-UCS2.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Japan1-0.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Japan1-1.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Japan1-2.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Japan1-3.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Japan1-4.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Japan1-5.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Japan1-6.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Japan1-UCS2.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Korea1-0.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Korea1-1.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Korea1-2.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Adobe-Korea1-UCS2.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\B5pc-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\B5pc-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\CNS-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\CNS-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\CNS1-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\CNS1-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\CNS2-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\CNS2-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\ETen-B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\ETen-B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\ETenms-B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\ETenms-B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\ETHK-B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\ETHK-B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Ext-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Ext-RKSJ-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Ext-RKSJ-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Ext-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GB-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GB-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GB-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GB-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBK-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBK-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBK2K-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBK2K-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBKp-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBKp-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBpc-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBpc-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBT-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBT-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBT-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBT-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBTpc-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\GBTpc-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Hankaku.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Hiragana.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKdla-B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKdla-B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKdlb-B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKdlb-B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKgccs-B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKgccs-B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKm314-B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKm314-B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKm471-B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKm471-B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKscs-B5-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\HKscs-B5-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Katakana.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSC-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSC-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSC-Johab-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSC-Johab-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSCms-UHC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSCms-UHC-HW-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSCms-UHC-HW-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSCms-UHC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSCpc-EUC-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\KSCpc-EUC-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\LICENSE" />
+    <Content Include="Components\pdfjs\web\cmaps\NWP-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\NWP-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\RKSJ-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\RKSJ-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\Roman.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniCNS-UCS2-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniCNS-UCS2-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniCNS-UTF16-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniCNS-UTF16-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniCNS-UTF32-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniCNS-UTF32-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniCNS-UTF8-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniCNS-UTF8-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniGB-UCS2-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniGB-UCS2-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniGB-UTF16-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniGB-UTF16-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniGB-UTF32-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniGB-UTF32-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniGB-UTF8-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniGB-UTF8-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UCS2-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UCS2-HW-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UCS2-HW-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UCS2-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UTF16-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UTF16-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UTF32-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UTF32-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UTF8-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS-UTF8-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS2004-UTF16-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS2004-UTF16-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS2004-UTF32-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS2004-UTF32-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS2004-UTF8-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJIS2004-UTF8-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJISPro-UCS2-HW-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJISPro-UCS2-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJISPro-UTF8-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJISX0213-UTF32-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJISX0213-UTF32-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJISX02132004-UTF32-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniJISX02132004-UTF32-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniKS-UCS2-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniKS-UCS2-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniKS-UTF16-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniKS-UTF16-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniKS-UTF32-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniKS-UTF32-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniKS-UTF8-H.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\UniKS-UTF8-V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\V.bcmap" />
+    <Content Include="Components\pdfjs\web\cmaps\WP-Symbol.bcmap" />
+    <Content Include="Components\pdfjs\web\compatibility.js" />
+    <Content Include="Components\pdfjs\web\compressed.tracemonkey-pldi-09.pdf" />
+    <Content Include="Components\pdfjs\web\debugger.js" />
+    <Content Include="Components\pdfjs\web\images\annotation-check.svg" />
+    <Content Include="Components\pdfjs\web\images\annotation-comment.svg" />
+    <Content Include="Components\pdfjs\web\images\annotation-help.svg" />
+    <Content Include="Components\pdfjs\web\images\annotation-insert.svg" />
+    <Content Include="Components\pdfjs\web\images\annotation-key.svg" />
+    <Content Include="Components\pdfjs\web\images\annotation-newparagraph.svg" />
+    <Content Include="Components\pdfjs\web\images\annotation-noicon.svg" />
+    <Content Include="Components\pdfjs\web\images\annotation-note.svg" />
+    <Content Include="Components\pdfjs\web\images\annotation-paragraph.svg" />
+    <Content Include="Components\pdfjs\web\images\findbarButton-next%402x.png" />
+    <Content Include="Components\pdfjs\web\images\findbarButton-next-rtl%402x.png" />
+    <Content Include="Components\pdfjs\web\images\findbarButton-next-rtl.png" />
+    <Content Include="Components\pdfjs\web\images\findbarButton-next.png" />
+    <Content Include="Components\pdfjs\web\images\findbarButton-previous%402x.png" />
+    <Content Include="Components\pdfjs\web\images\findbarButton-previous-rtl%402x.png" />
+    <Content Include="Components\pdfjs\web\images\findbarButton-previous-rtl.png" />
+    <Content Include="Components\pdfjs\web\images\findbarButton-previous.png" />
+    <Content Include="Components\pdfjs\web\images\grab.cur" />
+    <Content Include="Components\pdfjs\web\images\grabbing.cur" />
+    <Content Include="Components\pdfjs\web\images\loading-icon.gif" />
+    <Content Include="Components\pdfjs\web\images\loading-small.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-documentProperties%402x.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-documentProperties.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-firstPage%402x.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-firstPage.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-handTool%402x.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-handTool.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-lastPage%402x.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-lastPage.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-rotateCcw%402x.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-rotateCcw.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-rotateCw%402x.png" />
+    <Content Include="Components\pdfjs\web\images\secondaryToolbarButton-rotateCw.png" />
+    <Content Include="Components\pdfjs\web\images\shadow.png" />
+    <Content Include="Components\pdfjs\web\images\texture.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-bookmark%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-bookmark.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-download%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-download.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-menuArrows%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-menuArrows.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-openFile%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-openFile.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-pageDown%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-pageDown-rtl%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-pageDown-rtl.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-pageDown.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-pageUp%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-pageUp-rtl%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-pageUp-rtl.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-pageUp.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-presentationMode%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-presentationMode.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-print%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-print.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-search%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-search.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-secondaryToolbarToggle%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-secondaryToolbarToggle-rtl%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-secondaryToolbarToggle-rtl.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-secondaryToolbarToggle.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-sidebarToggle%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-sidebarToggle-rtl%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-sidebarToggle-rtl.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-sidebarToggle.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-viewAttachments%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-viewAttachments.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-viewOutline%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-viewOutline-rtl%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-viewOutline-rtl.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-viewOutline.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-viewThumbnail%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-viewThumbnail.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-zoomIn%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-zoomIn.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-zoomOut%402x.png" />
+    <Content Include="Components\pdfjs\web\images\toolbarButton-zoomOut.png" />
+    <Content Include="Components\pdfjs\web\l10n.js" />
+    <Content Include="Components\pdfjs\web\locale\ach\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\af\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ak\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\an\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ar\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ast\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\as\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\az\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\be\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\bg\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\bn-BD\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\bn-IN\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\br\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\bs\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ca\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\csb\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\cs\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\cy\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\da\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\de\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\el\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\en-GB\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\en-US\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\en-ZA\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\eo\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\es-AR\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\es-CL\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\es-ES\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\es-MX\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\et\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\eu\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\fa\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ff\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\fi\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\fr\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\fy-NL\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ga-IE\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\gd\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\gl\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\gu-IN\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\he\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\hi-IN\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\hr\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\hu\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\hy-AM\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\id\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\is\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\it\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ja\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ka\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\kk\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\km\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\kn\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ko\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ku\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\lg\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\lij\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\locale.properties" />
+    <Content Include="Components\pdfjs\web\locale\lt\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\lv\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\mai\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\mk\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ml\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\mn\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\mr\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ms\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\my\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\nb-NO\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\nl\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\nn-NO\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\nso\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\oc\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\or\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\pa-IN\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\pl\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\pt-BR\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\pt-PT\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\rm\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ro\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ru\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\rw\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\sah\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\si\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\sk\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\sl\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\son\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\sq\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\sr\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\sv-SE\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\sw\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ta-LK\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ta\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\te\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\th\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\tl\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\tn\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\tr\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\uk\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\ur\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\vi\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\wo\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\xh\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\zh-CN\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\zh-TW\viewer.properties" />
+    <Content Include="Components\pdfjs\web\locale\zu\viewer.properties" />
+    <Content Include="Components\pdfjs\web\viewer.css" />
+    <Content Include="Components\pdfjs\web\viewer.html" />
+    <Content Include="Components\pdfjs\web\viewer.js" />
+    <Content Include="Content\ui-bootstrap-csp.css" />
+    <Content Include="CSS\hrmmain.css" />
+    <Content Include="CSS\normalize.css" />
+    <Content Include="CSS\set1.css" />
+    <Content Include="CSS\style.css" />
+    <Content Include="dll\AutoMapper.dll" />
+    <Content Include="dll\DevExpress.Data.v14.1.dll" />
+    <Content Include="dll\DevExpress.Docs.v14.1.dll" />
+    <Content Include="dll\DevExpress.Office.v14.1.Core.dll" />
+    <Content Include="dll\DevExpress.Spreadsheet.v14.1.Core.dll" />
+    <Content Include="dll\DevExpress.Web.ASPxSpreadsheet.v14.1.dll" />
+    <Content Include="dll\DevExpress.Web.v14.1.dll" />
+    <Content Include="dll\DotNetOpenAuth.ApplicationBlock.dll" />
+    <Content Include="dll\DotNetOpenAuth.dll" />
+    <Content Include="dll\Iesi.Collections.dll" />
+    <Content Include="dll\Infragistics.Excel.v7.1.dll" />
+    <Content Include="dll\Infragistics45.WebUI.Documents.Excel.v13.1.dll" />
+    <Content Include="dll\Microsoft.AspNet.Identity.Core.dll" />
+    <Content Include="dll\Microsoft.AspNet.SignalR.Core.dll" />
+    <Content Include="dll\Microsoft.AspNet.SignalR.SystemWeb.dll" />
+    <Content Include="dll\Microsoft.Owin.dll" />
+    <Content Include="dll\Microsoft.Owin.Host.SystemWeb.dll" />
+    <Content Include="dll\Microsoft.Owin.Security.Cookies.dll" />
+    <Content Include="dll\Microsoft.Owin.Security.dll" />
+    <Content Include="dll\Microsoft.Owin.Security.OAuth.dll" />
+    <Content Include="dll\Newtonsoft.Json.dll" />
+    <Content Include="dll\NHibernate.Caches.SysCache.dll" />
+    <Content Include="dll\NHibernate.dll" />
+    <Content Include="dll\NLog.dll" />
+    <Content Include="dll\Owin.dll" />
+    <Content Include="dll\System.IO.Compression.dll" />
+    <Content Include="dll\System.IO.Compression.FileSystem.dll" />
+    <Content Include="dll\System.IO.dll" />
+    <Content Include="dll\System.Net.Http.Formatting.dll" />
+    <Content Include="dll\System.Web.Cors.dll" />
+    <Content Include="dll\System.Web.Http.Cors.dll" />
+    <Content Include="dll\System.Web.Http.dll" />
+    <Content Include="dll\System.Web.Http.WebHost.dll" />
+    <Content Include="dll\System.Web.Mvc.dll" />
+    <Content Include="dll\System.Web.Optimization.dll" />
+    <Content Include="Global.asax" />
+    <Content Include="Images\arrow.png" />
+    <Content Include="Images\arrow_login.png" />
+    <Content Include="Images\arrow_sidebar.png" />
+    <Content Include="Images\banner_BUH.png" />
+    <Content Include="Images\banner_DHCN.jpg" />
+    <Content Include="Images\bg_footer.jpg" />
+    <Content Include="Images\bg_hover.jpg" />
+    <Content Include="Images\bg_login.jpg" />
+    <Content Include="Images\bg_login_small.png" />
+    <Content Include="Images\bg_pass.png" />
+    <Content Include="Images\bg_user.png" />
+    <Content Include="Images\bieudo.png" />
+    <Content Include="Images\bt_dangnhap.png" />
+    <Content Include="Images\bt_dangnhap1.png" />
+    <Content Include="Images\chamcongthang.png" />
+    <Content Include="Images\checkbox.png" />
+    <Content Include="Images\chitiet.png" />
+    <Content Include="Images\EnableSmall.gif" />
+    <Content Include="Images\favicon.png" />
+    <Content Include="Images\favicon_BUH.png" />
+    <Content Include="Images\favicon_UTE.png" />
+    <Content Include="Images\hoatdong.png" />
+    <Content Include="Images\huy.png" />
+    <Content Include="Images\InfoSmall.jpg" />
+    <Content Include="Images\khoalai.png" />
+    <Content Include="Images\line_logo.png" />
+    <Content Include="Images\loader.gif" />
+    <Content Include="Images\loading.gif" />
+    <Content Include="Images\loginSNP.png" />
+    <Content Include="Images\login_BUH.png" />
+    <Content Include="Images\logo.png" />
+    <Content Include="Images\logoSNP.png" />
+    <Content Include="Images\logoSNP_tet.png" />
+    <Content Include="Images\logo_DN.png" />
+    <Content Include="Images\logo_IUH.png" />
+    <Content Include="Images\logo_login.jpg" />
+    <Content Include="Images\logo_LUH.png" />
+    <Content Include="Images\logo_nav_UTE.png" />
+    <Content Include="Images\logo_UIH.png" />
+    <Content Include="Images\logo_UTE.png" />
+    <Content Include="Images\luu.png" />
+    <Content Include="Images\name_school.png" />
+    <Content Include="Images\name_schoolLUH.png" />
+    <Content Include="Images\new.gif" />
+    <Content Include="Images\nong-thon-moi-icon.png" />
+    <Content Include="Images\nong-thon-moi.png" />
+    <Content Include="Images\phantrang.png" />
+    <Content Include="Images\reload.png" />
+    <Content Include="Images\Return.gif" />
+    <Content Include="Images\sapxep.png" />
+    <Content Include="Images\Save.gif" />
+    <Content Include="Images\schoolname.png" />
+    <Content Include="Images\soft_sec.png" />
+    <Content Include="Images\tangdan.png" />
+    <Content Include="Images\timkiem.png" />
+    <Content Include="Images\trove.png" />
+    <Content Include="Images\TT_no.png" />
+    <Content Include="Images\TT_yes.png" />
+    <Content Include="Images\user.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\external\jquery\jquery.js" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-bg_diagonals-thick_18_b81900_40x40.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-bg_diagonals-thick_20_666666_40x40.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-bg_flat_10_000000_40x100.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-bg_glass_100_f6f6f6_1x400.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-bg_glass_100_fdf5ce_1x400.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-bg_gloss-wave_35_f6a828_500x100.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-bg_highlight-soft_100_eeeeee_1x100.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-bg_highlight-soft_75_ffe45c_1x100.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-icons_222222_256x240.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-icons_228ef1_256x240.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-icons_ef8c08_256x240.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-icons_ffd27a_256x240.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\index.html" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\jquery-ui.css" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\jquery-ui.js" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\jquery-ui.min.css" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\jquery-ui.min.js" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\jquery-ui.structure.css" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\jquery-ui.structure.min.css" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\jquery-ui.theme.css" />
+    <Content Include="Libs\jquery-ui-1.11.1.custom\jquery-ui.theme.min.css" />
+    <Content Include="Libs\kendo\angular.min.js" />
+    <Content Include="Libs\kendo\jquery.min.js" />
+    <Content Include="Libs\kendo\kendo.all.min.js" />
+    <Content Include="Libs\kendo\kendo.angular.min.js" />
+    <Content Include="Libs\kendo\kendo.common.min.css" />
+    <Content Include="Libs\kendo\kendo.metro.min.css" />
+    <Content Include="Libs\kendo\kendo.web.min.js" />
+    <Content Include="Libs\kendo\Metro\editor.png" />
+    <Content Include="Libs\kendo\Metro\imagebrowser.png" />
+    <Content Include="Libs\kendo\Metro\indeterminate.gif" />
+    <Content Include="Libs\kendo\Metro\loading-image.gif" />
+    <Content Include="Libs\kendo\Metro\loading.gif" />
+    <Content Include="Libs\kendo\Metro\loading_2x.gif" />
+    <Content Include="Libs\kendo\Metro\markers.png" />
+    <Content Include="Libs\kendo\Metro\markers_2x.png" />
+    <Content Include="Libs\kendo\Metro\slider-h.gif" />
+    <Content Include="Libs\kendo\Metro\slider-v.gif" />
+    <Content Include="Libs\kendo\Metro\sprite.png" />
+    <Content Include="Libs\kendo\Metro\sprite_2x.png" />
+    <Content Include="Libs\kendo\Metro\sprite_kpi.png" />
+    <Content Include="Libs\kendo\Metro\sprite_kpi_2x.png" />
+    <Content Include="login.html" />
+    <Content Include="Scripts\angular-linq.js" />
+    <Content Include="Scripts\angular-linq.min.js" />
+    <Content Include="Scripts\angular-mocks.js" />
+    <Content Include="Scripts\angular-resource.js" />
+    <Content Include="Scripts\angular-resource.min.js" />
+    <Content Include="Scripts\angular-route.js" />
+    <Content Include="Scripts\angular-route.min.js" />
+    <Content Include="Scripts\angular-spinner.js" />
+    <Content Include="Scripts\angular-spinner.min.js" />
+    <Content Include="Scripts\angular.js" />
+    <Content Include="Scripts\angular.min.js" />
+    <Content Include="Scripts\angularAMD.js" />
+    <Content Include="Scripts\AngularUI\ui-router.js" />
+    <Content Include="Scripts\AngularUI\ui-router.min.js" />
+    <Content Include="Scripts\AngularUI\ui-validate.js" />
+    <Content Include="Scripts\bootstrap-datetimepicker.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="assets\fonts\fontawesome-webfont862f.eot" />
+    <Content Include="assets\fonts\fontawesome-webfont862f.svg" />
+    <Content Include="assets\fonts\fontawesome-webfont862f.ttf" />
+    <Content Include="assets\fonts\fontawesome-webfont862f.woff" />
+    <Content Include="assets\fonts\fontawesome-webfontd41d.eot" />
+    <Content Include="assets\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="assets\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="assets\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="assets\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="assets\fonts\glyphicons-halflings-regulard41d.eot" />
+    <Content Include="assets\fonts\typicons.eot" />
+    <Content Include="assets\fonts\typicons.svg" />
+    <Content Include="assets\fonts\typicons.ttf" />
+    <Content Include="assets\fonts\typicons.woff" />
+    <Content Include="assets\fonts\typiconsd41d.eot" />
+    <Content Include="assets\fonts\weathericons-regular-webfont.eot" />
+    <Content Include="assets\fonts\weathericons-regular-webfont.svg" />
+    <Content Include="assets\fonts\weathericons-regular-webfont.ttf" />
+    <Content Include="assets\fonts\weathericons-regular-webfont.woff" />
+    <Content Include="assets\fonts\weathericons-regular-webfontd41d.eot" />
+    <Content Include="assets\css\bootstrap-datetimepicker-standalone.min.css.map" />
+    <Content Include="assets\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="app\components\KyDanhGia\BoTieuChi.KyDanhGia.Detail.html" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\.gitignore" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\.jshintrc" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\.npmignore" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\bower.json" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\CONTRIBUTING.md" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\package.json" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\README.md" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\gae-go\app.yaml" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\gae-go\app\main.go" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\gae-python\app.yaml" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\gae-python\main.py" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\php\docker-compose.yml" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\php\Dockerfile" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\php\files\.gitignore" />
+    <Content Include="Components\jQuery-File-Upload-9.19.1\server\php\files\.htaccess" />
+    <Content Include="Components\ckeditor\CHANGES.md" />
+    <Content Include="Components\ckeditor\LICENSE.md" />
+    <Content Include="Components\ckeditor\README.md" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\font\config.json" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\font\fontello.eot" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\font\fontello.ttf" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\font\fontello.woff" />
+    <Content Include="Components\ckeditor\samples\toolbarconfigurator\lib\codemirror\LICENSE" />
+    <Content Include="Components\ckeditor\skins\moono-lisa\readme.md" />
+    <Content Include="app\components\DonVi\DonVi.Details.html" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\HRM_BUH.pubxml" />
+    <None Include="Properties\PublishProfiles\Sy.pubxml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\helper.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery-1.11.1.min.js" />
+    <Content Include="Scripts\jquery.linq.min.js" />
+    <Content Include="Scripts\jquery.signalR-2.1.2.js" />
+    <Content Include="Scripts\jquery.signalR-2.1.2.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <None Include="Scripts\linq-vsdoc.js" />
+    <Content Include="Scripts\knockout-3.2.0.js" />
+    <Content Include="Scripts\linq.js" />
+    <Content Include="Scripts\linq.min.js" />
+    <Content Include="Scripts\locale.js" />
+    <Content Include="Scripts\login.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\moment-with-langs.js" />
+    <Content Include="Scripts\moment-with-langs.min.js" />
+    <Content Include="Scripts\moment-with-locales.js" />
+    <Content Include="Scripts\moment-with-locales.min.js" />
+    <Content Include="Scripts\moment.js" />
+    <Content Include="Scripts\moment.min.js" />
+    <Content Include="Scripts\require.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\spin.js" />
+    <Content Include="Scripts\spin.min.js" />
+    <Content Include="Scripts\ui-bootstrap-0.10.0.js" />
+    <Content Include="Scripts\ui-bootstrap-0.10.0.min.js" />
+    <Content Include="Scripts\ui-bootstrap-tpls-0.10.0.js" />
+    <Content Include="Scripts\ui-bootstrap-tpls-0.10.0.min.js" />
+    <Content Include="Scripts\ui-bootstrap-tpls-0.13.3.min.js" />
+    <Content Include="Scripts\ui-router.js" />
+    <Content Include="Scripts\ui-router.min.js" />
+    <None Include="Scripts\_references.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Hubs\NotificationHub.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Scripts\angular-resource.min.js.map" />
+    <Content Include="Scripts\angular-route.min.js.map" />
+    <Content Include="Scripts\angular-spinner.min.js.map" />
+    <Content Include="Scripts\angular.min.js.map" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Components\jqwidgets\globalization\" />
+    <Folder Include="Scripts\Helpers\" />
+    <Folder Include="Temp\Excel\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HRMWebApp.Helpers\HRMWebApp.Helpers.csproj">
+      <Project>{65274efd-c4d2-4288-b064-13b90e4bc72d}</Project>
+      <Name>HRMWebApp.Helpers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HRMWebApp.KPI.Core\HRMWebApp.KPI.Core.csproj">
+      <Project>{0bdd8381-e647-4894-bd78-8ebaaebd7c88}</Project>
+      <Name>HRMWebApp.KPI.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HRMWebApp.KPI.DB\HRMWebApp.KPI.DB.csproj">
+      <Project>{edef1f28-70a4-45c3-b32d-e477789a4d84}</Project>
+      <Name>HRMWebApp.KPI.DB</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>26530</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:26538/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

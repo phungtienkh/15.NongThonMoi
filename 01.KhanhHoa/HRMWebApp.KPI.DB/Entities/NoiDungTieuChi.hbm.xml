@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="HRMWebApp.KPI.DB" namespace="HRMWebApp.KPI.DB">
+  <class name="HRMWebApp.KPI.DB.Entities.NoiDungTieuChi, HRMWebApp.KPI.DB" table="NoiDungTieuChi">
+    <id name="Id" column="Oid"></id>
+    <property name="Name" column="Name"></property>
+    <property name="STT" column="STT"></property>
+    <property name="ChiTieuChung" column="ChiTieuChung"></property>
+    <property name="ChiTieuTheoVung" column="ChiTieuTheoVung"></property>
+    <many-to-one name="TieuChi" class="HRMWebApp.KPI.DB.Entities.TieuChi" column="TieuChiId" />
+    <property name="MoTa" column="MoTa"></property>
+    <property name="SoLieu" column="SoLieu"></property>
+    <property name="GCRecord" column="GCRecord"></property>
+  </class>
+</hibernate-mapping>

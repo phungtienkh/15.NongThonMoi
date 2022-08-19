@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="HRMWebApp.KPI.DB" namespace="HRMWebApp.KPI.DB">
+  <class name="HRMWebApp.KPI.DB.Entities.CanCuPhapLy, HRMWebApp.KPI.DB" table="CanCuPhapLy">
+    <id name="Id" column="Oid"></id>
+    <property name="NoiDung" column="NoiDung"></property>
+    <property name="GCRecord" column="GCRecord"></property>
+    <many-to-one name="File" class="HRMWebApp.KPI.DB.Entities.FileUploadDanhGia" column="FileId" />
+  </class>
+</hibernate-mapping>

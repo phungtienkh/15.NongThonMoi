@@ -1,0 +1,176 @@
+﻿CREATE DATABASE NongThonMoi
+GO
+
+USE NongThonMoi
+GO
+
+CREATE TABLE WebGroup
+(
+	ID UNIQUEIDENTIFIER PRIMARY KEY,
+	Name NVARCHAR(MAX)
+)
+GO
+
+CREATE TABLE WebMenu
+(
+	Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	NAME NVARCHAR(MAX),
+	Url NVARCHAR(MAX),
+    Global_idx  INT,
+	Local_idx	INT,
+	Hidden	INT,
+    ParentId UNIQUEIDENTIFIER CONSTRAINT fk_ParentId_WebMenu FOREIGN KEY (ParentId) REFERENCES dbo.WebMenu(Oid),
+	WebGroupID UNIQUEIDENTIFIER CONSTRAINT fk_WebGroupId_WebMenu FOREIGN KEY (WebGroupID) REFERENCES dbo.WebGroup(ID),
+	           
+)
+GO
+ALTER TABLE dbo.WebMenu DROP CONSTRAINT fk_WebGroupId_WebMenu, COLUMN WebGroupID
+
+
+CREATE TABLE WebMenu_Role
+(
+	WebMenuID UNIQUEIDENTIFIER CONSTRAINT fk_WebMenuID_WebMenuRole FOREIGN KEY (WebMenuID) REFERENCES dbo.WebMenu(Oid),
+	WebGroupID UNIQUEIDENTIFIER CONSTRAINT fk_WebGroupID_WebMenuRole FOREIGN KEY (WebGroupID) REFERENCES dbo.WebGroup(ID),
+	CONSTRAINT pk_WebMenu_Role PRIMARY KEY (WebMenuID,WebGroupID)
+)
+GO
+
+CREATE TABLE DonVi
+(
+    Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	TenDonVi NVARCHAR(MAX),
+	ParentId UNIQUEIDENTIFIER CONSTRAINT fk_ParentId_DonVi FOREIGN KEY (ParentId) REFERENCES dbo.DonVi(Oid),
+	GCRecord int
+)
+GO
+
+CREATE TABLE WebUsers
+(
+	Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	UserName NVARCHAR(MAX),
+	Password NVARCHAR(MAX),
+	HoVaTen NVARCHAR(MAX),
+	HoatDong bit,
+	Email NVARCHAR(MAX),
+	WebGroupID UNIQUEIDENTIFIER CONSTRAINT fk_WebGroupId_WebUsers FOREIGN KEY (WebGroupID) REFERENCES dbo.WebGroup(ID),
+	DonViId UNIQUEIDENTIFIER CONSTRAINT fk_DonViId_WebUsers FOREIGN KEY (DonViId) REFERENCES dbo.DonVi(Oid)
+)
+GO
+ALTER TABLE dbo.WebUsers ADD GCRecord INT
+
+
+CREATE TABLE FileUploadDanhGia
+(
+    Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	FileName NVARCHAR(MAX),
+	DuoiFile NVARCHAR(10),
+	NgayUpload DATETIME2,
+	SizeFile INT,
+	UrlFile NVARCHAR(MAX)
+)
+
+CREATE TABLE BoTieuChi
+(
+	Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	Name NVARCHAR(200),
+	GCRecord INT,
+	NamApDung NVARCHAR(MAX),
+	WebUserRole NVARCHAR(MAX)
+)
+GO
+
+CREATE TABLE NhomTieuChi
+(
+	Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	Name NVARCHAR(MAX),
+	STT INT,
+	BoTieuChiId UNIQUEIDENTIFIER CONSTRAINT fk_BoTieuChiId_NhomTieuChi FOREIGN KEY (BoTieuChiId) REFERENCES dbo.BoTieuChi(Oid),
+)
+GO
+ALTER TABLE dbo.NhomTieuChi ADD GCRecord INT
+
+CREATE TABLE TieuChi
+(
+    Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	Name NVARCHAR(MAX),
+	STT INT,
+	NhomTieuChiId UNIQUEIDENTIFIER CONSTRAINT fk_NhomTieuChiId_TieuChi FOREIGN KEY (NhomTieuChiId) REFERENCES dbo.NhomTieuChi(Oid),
+	GCRecord INT
+)
+GO
+
+CREATE TABLE NoiDungTieuChi
+(
+    Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	Name NVARCHAR(MAX),
+	STT INT,
+	ChiTieuChung NVARCHAR(MAX), 
+	MoTa NVARCHAR(MAX),
+	ChiTieuTheoVung NVARCHAR(MAX),
+	SoLieu NVARCHAR(MAX),
+	GCRecord int,
+	TieuChiId UNIQUEIDENTIFIER CONSTRAINT fk_TieuChiId_NoiDungTieuChi FOREIGN KEY (TieuChiId) REFERENCES dbo.TieuChi(Oid),
+)
+GO
+
+CREATE TABLE KyDanhGia
+(
+    Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	Name NVARCHAR(MAX),
+	TuNgay DATE,
+	DenNgay DATE,
+	Nam int,
+	NgayKhoaXa DATE
+)
+GO
+
+CREATE TABLE DanhGia
+(
+	Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	NgayXaPhuongDanhGia DATETIME2,
+	NgayHuyenDanhGia DATETIME2,
+	XaPhuongDaDanhGia BIT,
+	HuyenDaDanhGia BIT,
+	UserId UNIQUEIDENTIFIER CONSTRAINT fk_UserId_DanhGia FOREIGN KEY (UserId) REFERENCES dbo.WebUsers(Oid),
+	KyDanhGiaId UNIQUEIDENTIFIER CONSTRAINT fk_KyDanhGiaId_DanhGia FOREIGN KEY (KyDanhGiaId) REFERENCES dbo.KyDanhGia(Oid),
+	FileUploadXaPhuongId UNIQUEIDENTIFIER CONSTRAINT fk_FileXa_DanhGia_FileUpload FOREIGN KEY (FileUploadXaPhuongId) REFERENCES dbo.FileUploadDanhGia(Oid),
+	FileUploadHuyenId UNIQUEIDENTIFIER CONSTRAINT fk_FileHuyen_DanhGia_FileUpload FOREIGN KEY (FileUploadXaPhuongId) REFERENCES dbo.FileUploadDanhGia(Oid),
+	BoTieuChiId UNIQUEIDENTIFIER CONSTRAINT fk_BoTieuChiId_DanhGia FOREIGN KEY (BoTieuChiId) REFERENCES dbo.BoTieuChi(Oid),
+)
+GO
+
+CREATE TABLE DanhMucDanhGia
+(
+    Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	Name NVARCHAR(MAX)
+)
+GO
+
+INSERT INTO dbo.DanhMucDanhGia
+(
+    Oid,
+    Name
+)
+VALUES
+(   NEWID(), -- Oid - uniqueidentifier
+    N'Chưa Đạt'   -- Name - nvarchar(max)
+    )
+
+CREATE TABLE DanhGiaChiTiet
+(
+    Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	DanhGiaId UNIQUEIDENTIFIER CONSTRAINT fk_DanhGiaId_DanhGiaChiTiet FOREIGN KEY (DanhGiaId) REFERENCES dbo.DanhGia(Oid),
+	NoiDungTieuChiId UNIQUEIDENTIFIER CONSTRAINT fk_NoiDungTieuChiId_DanhGiaChiTiet FOREIGN KEY (NoiDungTieuChiId) REFERENCES dbo.NoiDungTieuChi(Oid),
+	XaPhuongDanhGia UNIQUEIDENTIFIER CONSTRAINT fk_XaPhuongDanhGia_DanhGiaChiTiet_DanhMuc FOREIGN KEY (XaPhuongDanhGia) REFERENCES dbo.DanhMucDanhGia(Oid),
+	HuyenDanhGia UNIQUEIDENTIFIER CONSTRAINT fk_HuyenDanhGia_DanhGiaChiTiet_DanhMuc FOREIGN KEY (HuyenDanhGia) REFERENCES dbo.DanhMucDanhGia(Oid),
+	SoLieu NVARCHAR(MAX),
+	HuyenGhiChu NVARCHAR(MAX),
+)
+
+CREATE TABLE CanCuPhapLy
+(
+	Oid UNIQUEIDENTIFIER PRIMARY KEY,
+	NoiDung NVARCHAR(MAX),
+	FileId UNIQUEIDENTIFIER CONSTRAINT fk_FileId_CanCuPhapLy FOREIGN KEY (FileId) REFERENCES FileUploadDanhGia(Oid)
+)
+ALTER TABLE dbo.CanCuPhapLy ADD	GCRecord INT

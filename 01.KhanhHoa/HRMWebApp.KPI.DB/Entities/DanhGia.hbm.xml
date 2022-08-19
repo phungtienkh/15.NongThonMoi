@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="HRMWebApp.KPI.DB" namespace="HRMWebApp.KPI.DB">
+  <class name="HRMWebApp.KPI.DB.Entities.DanhGia, HRMWebApp.KPI.DB" table="DanhGia">
+    <id name="Id" column="Oid"></id>
+    <many-to-one name="WebUser" class="HRMWebApp.KPI.DB.Entities.WebUser" column="UserId" />
+    <many-to-one name="KyDanhGia" class="HRMWebApp.KPI.DB.Entities.KyDanhGia" column="KyDanhGiaId" />
+    <property name="NgayXaPhuongDanhGia" column="NgayXaPhuongDanhGia"></property>
+    <property name="NgayHuyenDanhGia" column="NgayHuyenDanhGia"></property>
+    <property name="XaPhuongDaDanhGia" column="XaPhuongDaDanhGia"></property>
+    <property name="HuyenDaDanhGia" column="HuyenDaDanhGia"></property>
+    <many-to-one name="FileUploadXaPhuong" class="HRMWebApp.KPI.DB.Entities.FileUploadDanhGia" column="FileUploadXaPhuongId" />
+    <many-to-one name="FileUploadHuyen" class="HRMWebApp.KPI.DB.Entities.FileUploadDanhGia" column="FileUploadHuyenId" />
+    <many-to-one name="BoTieuChi" class="HRMWebApp.KPI.DB.Entities.BoTieuChi" column="BoTieuChiId" />
+  </class>
+</hibernate-mapping>

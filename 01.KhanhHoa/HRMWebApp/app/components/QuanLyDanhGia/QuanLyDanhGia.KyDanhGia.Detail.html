@@ -1,0 +1,31 @@
+﻿<div class="modal-header">
+    <h3 class="modal-title">{{kyDanhGia.Name}}</h3>
+</div>
+<div class="modal-body">
+    <div class="widget-body">
+        <div class="row">
+        <div class="col-md-4">
+            <div>Từ ngày: </div>
+            <input kendo-date-picker
+                   ng-model="kyDanhGia.TuNgay"
+                   k-format="'dd/MM/yyyy'" />
+        </div>
+        <div class="col-md-4">
+            <div>Đến ngày: </div>
+            <input kendo-date-picker
+                   ng-model="kyDanhGia.DenNgay"
+                   k-format="'dd/MM/yyyy'" />
+        </div>
+        <div class="col-md-4">
+            <div>Ngày khóa xã phường đánh giá: </div>
+            <input kendo-date-picker
+                   ng-model="kyDanhGia.NgayKhoaXa"
+                   k-format="'dd/MM/yyyy'" />
+        </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button class="btn btn-primary" ng-click="Update()">OK</button>
+    <button class="btn btn-warning" ng-click="$dismiss()">Hủy</button>
+</div>

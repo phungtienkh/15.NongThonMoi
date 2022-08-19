@@ -1,0 +1,21 @@
+﻿<div class="widget">
+    <div class="widget-header bg-themeprimary">
+        <span class="widget-caption">Quản lý đánh giá</span>
+    </div>
+    <div class="widget-body" style="display: flow-root;">
+        <div style="float: right">
+            Năm: <input type="number" style="width: 50px;height: 32px;" min="2000" max="3000" ng-model="nam" ng-change="GetKyDanhGia()" />
+            <a style="margin-left: 10px" ng-click="TaoKyDanhGia()" class="btn btn-labeled btn-primary">
+                <i class="btn-label fa fa-plus"></i>Tạo kỳ đánh giá năm {{nam}}
+            </a>
+        </div>
+        <ul style="line-height: 30px;">
+            <li ng-repeat="kyDanhGia in kyDanhGiaList">
+                <div style="vertical-align: middle">
+                    <a style="font-size:16px" href="#" ng-click="detail(kyDanhGia)">{{kyDanhGia.Name}}</a>
+                    <button class="btn btn-danger" ng-click="Edit(kyDanhGia)">Sửa</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>

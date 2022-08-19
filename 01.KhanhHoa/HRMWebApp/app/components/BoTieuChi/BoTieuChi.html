@@ -1,0 +1,32 @@
+﻿<div class="widget">
+    <div class="widget-header bg-themeprimary">
+        <span class="widget-caption">Tiêu chí đánh giá</span>
+    </div>
+    <div class="widget-body">
+        <button style="float:right;" ng-click="New()" class="btn btn-primary">
+            <i class="fa fa-plus"></i>
+        </button>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Bộ tiêu chí</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in list">
+                    <td style="vertical-align: middle">
+                        {{item.Name}}
+                    </td>
+                    <td style='width: 70px;'>
+                        <button ng-click='Edit(item.Id)' class='btn btn-block btn-success btn-xs'><i class='fa fa-pencil'></i>  </button>
+                    </td>
+                    <td style='width: 70px;'>
+                        <button ng-click='Remove(item)' class='btn btn-block btn-danger btn-xs'><i class='fa fa-times'></i>  </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

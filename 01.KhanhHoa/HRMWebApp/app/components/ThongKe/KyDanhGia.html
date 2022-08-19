@@ -1,0 +1,17 @@
+﻿<div class="widget">
+    <div class="widget-header bg-themeprimary">
+        <span class="widget-caption">Kỳ đánh giá</span>
+    </div>
+    <div class="widget-body" style="display: flow-root;">
+        <div style="float: right">
+            Năm:
+            <select ng-options="nam as nam for nam in namList" ng-model="nam" ng-change="GetKyDanhGia()"></select>
+        </div>
+        <ul style="line-height: 30px;">
+            <li ng-repeat="kyDanhGia in kyDanhGiaList">
+                <a style="font-size:16px; cursor:pointer" ng-click="ShowBoTieuChi(kyDanhGia)">{{kyDanhGia.Name}}</a>
+                <!--<a style="font-size:16px" ui-sref="root.thongke1({kyDanhGiaId:kyDanhGia.Id})">{{kyDanhGia.Name}}</a>-->
+            </li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+﻿<div class="navbar">
+    <div class="navbar-inner">
+        <div class="navbar-container">
+            <!-- Sidebar Collapse -->
+            <div class="sidebar-collapse" id="sidebar-collapse">
+                <i class="collapse-icon fa fa-bars"></i>
+            </div>
+            <!-- /Sidebar Collapse -->
+            <!-- Navbar Barnd -->
+            <div class="navbar-header pull-left">
+                <a href="#" class="navbar-brand">
+                    <!--<img src="/Images/logo_nav_UTE2.png" alt="" class="img-responsive" />-->
+                    <img src="/Images/nong-thon-moi.png" alt="" style="height:80px" class="img-responsive" />
+                </a>
+            </div>
+            <!-- /Navbar Barnd -->
+            <!-- Account Area and Settings --->
+            <div class="navbar-header pull-right">
+                <div class="navbar-account">
+
+                    <ul class="account-area" style="right:0px;">
+                        <!--<li>
+                            <div id="navbarname" style="border-right: solid 1px;margin-top: 6px;height:32px">
+                                <div id="innername">Website HRM</div>
+                            </div>
+                        </li>-->
+                        <li class="">
+                            <a class="login-area dropdown-toggle" data-toggle="dropdown" aria-expanded="false" style="min-width:100px;">
+                                <section>
+                                    <h2>
+                                        <span class="profile">
+                                            <span id="username">{{$root.session.HoVaTen || $root.session.UserName}}</span>
+                                        </span>
+                                    </h2>
+                                </section>
+                            </a>
+                            <!--Login Area Dropdown-->
+                            <ul class="pull-right dropdown-menu dropdown-arrow dropdown-login-area">
+
+
+                                <li class="dropdown-footer">
+                                    <a href="#" ng-click="ChangePassword()">
+                                        Đổi mật khẩu
+                                    </a>
+                                    <a href="#" ng-click="logout()">
+                                        Đăng xuất
+                                    </a>
+                                </li>
+
+                            </ul>
+                            <!--/Login Area Dropdown-->
+                        </li>
+                        <!-- /Account Area -->
+                        <!--Note: notice that setting div must start right after account area list.
+                        no space must be between these elements-->
+                        <!-- Settings -->
+                    </ul>
+
+
+                    <!-- Settings -->
+                </div>
+            </div>
+            <!-- /Account Area and Settings -->
+        </div>
+    </div>
+</div>

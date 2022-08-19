@@ -1,0 +1,126 @@
+﻿<style>
+    .page-body .container-fluid {
+        font-family: 'Times New Roman' !important;
+        font-size: 12pt;
+    }
+
+    .table > thead > tr > th,
+    .table > tbody > tr > th,
+    .table > tfoot > tr > th,
+    .table > thead > tr > td,
+    .table > tbody > tr > td,
+    .table > tfoot > tr > td {
+        vertical-align: middle;
+        border: 1px solid #ccc;
+    }
+
+    .table > thead:first-child > tr:first-child > th {
+        border-top: 1px solid #ccc;
+    }
+
+    .table > thead:first-child > tr > th {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    td > table td {
+        border: 1px solid #ccc;
+        border-right: 0 !important;
+    }
+
+        td > table td:first-child {
+            border-left: 0 !important;
+        }
+
+    td > table tr:first-child td {
+        border-top: 0 !important;
+    }
+
+    td > table tr:last-child td {
+        border-bottom: 0 !important;
+    }
+
+    .overlay {
+        display: table;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        background-color: white;
+        z-index: 2;
+    }
+
+    .inner {
+        font-family: sans-serif;
+        font-size: 18px;
+        display: table-cell;
+        vertical-align: middle;
+        text-align: center;
+    }
+</style>
+<div class="widget">
+    <div class="widget-header bordered-bottom bordered-blue">
+
+    </div>
+
+    <div class="widget-body">
+        <div class="overlay" loading>
+            <div class="inner">
+                <img height="60" src="/Images/loader.gif" /><br />
+                Đang xử lý ...
+            </div>
+        </div>
+        <form role="form" class="form-horizontal" novalidate>
+            <div style="font-family:'Times New Roman';font-size:12pt; margin-left:20px;">
+                <div class="row">
+                    <div class="col-md-2 col-sm-2">Kỳ đánh giá</div>
+                    <div class="col-md-9 col-sm-9">
+                        {{kyDanhGia.Name}}
+                    </div>
+                </div>
+            </div>
+            <br />
+
+            <div>
+                <button style="margin-left: 10px" ng-click="exportTableToExcel('thongKeTable', kyDanhGia.Name)" class='btn btn-labeled btn-success'><i class='btn-label fa fa-file-excel-o'></i>Xuất excel</button>
+                <table id="thongKeTable" class="table" border="1" style="border-color: initial;">
+                    <thead>
+                        <tr style="font-weight: bold; text-align: center;vertical-align: middle">
+                            <td rowspan="2">TT</td>
+                            <td rowspan="2">Tên TC</td>
+                            <td rowspan="2">Nội dung tiêu chí</td>
+                            <td rowspan="2">Chỉ tiêu theo vùng</td>
+                            <td rowspan="2" ng-repeat="xaPhuong in obj.XaPhuong">{{xaPhuong}}</td>
+                        </tr>
+                        <tr></tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="body in obj.Body" ng-style="body.IsBold && {'font-weight':'bold'}">
+                            <td ng-if-start="body.TenNhomTieuChi"></td>
+                            <td colspan="2" style="vertical-align: middle">{{body.TenNhomTieuChi}}</td>
+                            <td></td>
+                            <td ng-if-end ng-repeat="xaPhuong in obj.XaPhuong"></td>
+
+                            <td ng-if-start="!body.TenNhomTieuChi" style="text-align: center;vertical-align: middle" merge-row="body.STT" merge-row-list="obj.Body">{{body.STT}}</td>
+                            <td style="vertical-align: middle" merge-row="body.TenTieuChi" merge-row-list="obj.Body">{{body.TenTieuChi}}</td>
+                            <td>{{body.NoiDungTieuChi}}</td>
+                            <td style="text-align: center;vertical-align: middle">{{body.ChiTieuTheoVung}}</td>
+                            <td ng-if-end style="text-align: center;vertical-align: middle" ng-repeat="chiTieuXaPhuong in body.ChiTieuXaPhuong track by $index">{{chiTieuXaPhuong}}</td>
+                        </tr>
+                        <tr ng-repeat="body in obj.Body2" style="font-weight: bold; text-align: center">
+                            <td colspan="3" style="text-align: center">{{body.Name}}</td>
+                            <td></td>
+                            <td ng-repeat="chiTieuXaPhuong in body.ChiTieuXaPhuong">{{chiTieuXaPhuong}}</td>
+                        </tr>
+                        <tr ng-repeat="(index, footer) in obj.Footer" ng-style="index == 0 && {'font-weight':'bold'}">
+                            <td colspan="3" ng-style="index == 0 && {'text-align':'center'}">{{footer.Column1}}</td>
+                            <td style="text-align: center">{{footer.Column2}}</td>
+                            <td ng-if="obj.XaPhuong.length > 0" colspan="{{obj.XaPhuong.length}}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
+</div>

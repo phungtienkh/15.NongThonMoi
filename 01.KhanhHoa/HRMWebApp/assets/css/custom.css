@@ -1,0 +1,9 @@
+﻿body {
+}
+.k-multiselect-wrap .k-select {
+    position: unset !important;
+}
+.k-state-selected {
+    color: black !important;
+    background-color: lightblue !important;
+}

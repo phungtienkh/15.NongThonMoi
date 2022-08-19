@@ -1,0 +1,73 @@
+﻿<form class="form-horizontal" role="form" novalidate>
+    <div class="modal-header">
+        <h3 class="modal-title">Nhóm tiêu chí</h3>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <div class="col-md-6">
+                <label for="name" class="control-label">Tên bộ tiêu chí</label>
+                <textarea type="text" style="min-height:80px" class="form-control" required ng-model="obj.Name"></textarea>
+            </div>
+            <div class="col-md-3">
+                <label class="control-label">Năm áp dụng</label>
+                <select kendo-multi-select
+                        k-options="namList"
+                        k-ng-model="selectedNam"></select>
+            </div>
+            <div class="col-md-3">
+                <label class="control-label">Áp dụng cho tài khoản</label>
+                <select kendo-multi-select
+                        k-options="listUser"
+                        k-data-text-field="'UserName'"
+                        k-data-value-field="'Id'"
+                        k-ng-model="selectedUser"></select>
+            </div>
+        </div>
+        <div ng-if="boTieuChiId">
+            <button style="float:right;" ng-click="New()" class="btn btn-primary">
+                <i class="fa fa-plus"></i>
+            </button>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>TT</th>
+                        <th>Nhóm tiêu chí</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in list">
+                        <td style="vertical-align: middle">
+                            {{item.STT}}
+                        </td>
+                        <td style="vertical-align: middle">
+                            {{item.Name}}
+                        </td>
+                        <td style='width: 70px;'>
+                            <button ng-click='Edit(item.Id)' class='btn btn-block btn-success btn-xs'><i class='fa fa-pencil'></i>  </button>
+                        </td>
+                        <td style='width: 70px;'>
+                            <button ng-click='Remove(item)' class='btn btn-block btn-danger btn-xs'><i class='fa fa-times'></i>  </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-primary" ng-if="boTieuChiId" ng-click="Update()">OK</button>
+        <button class="btn btn-primary" ng-if="!boTieuChiId" ng-click="Insert()">OK</button>
+        <button class="btn btn-warning" ng-click="$dismiss()">Hủy</button>
+    </div>
+</form>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $("#multiselect").multiselect({
+            buttonWidth: "160px",
+            includeSelectAllOption: true,
+            nonSelectedText: "Select an Option"
+        });
+    });
+</script>

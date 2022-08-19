@@ -1,0 +1,26 @@
+﻿<md-content layout-padding="">
+    <form class="form-horizontal" name="frmDonVi" role="form" novalidate>
+        <div class="modal-header">
+            <h3 class="modal-title" ng-show="DonVi == null">Tạo mới đon vị</h3>
+            <h3 class="modal-title" ng-hide="DonVi == null">Bộ tiêu chí</h3>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+            <div class="col-md-6 col-12">
+                Đơn vị:
+                <input style="height:28px" type="text" name="name" ng-model="DonVi.TenDonVi" required/>
+            </div>
+            <div class="col-md-6 col-12">
+                <span>Thuộc đơn vị: </span>
+                    <select kendo-drop-down-list
+                            k-options="CbListDonViData"
+                            ng-model="DonVi.ParentId" required>
+                    </select>
+            </div></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" style="cursor:pointer" ng-click="Save()" ng-disabled="frmDonVi.$invalid">Lưu</button>
+            <button class="btn btn-warning" style="cursor:pointer" ng-click="$dismiss()">Cancel</button>
+        </div>
+    </form>
+</md-content>

@@ -1,0 +1,25 @@
+﻿<div class="widget">
+    <div class="widget-header bg-themeprimary">
+        <span class="widget-caption">Tiêu chí đánh giá</span>
+    </div>
+    <div class="widget-body">
+        <div ng-if="!list.length" style="color:red; font-size:16px">
+            Không có bộ tiêu chí nào
+        </div>
+        <table class="table" ng-if="list.length">
+            <thead>
+                <tr>
+                    <th>Bộ tiêu chí</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in list">
+                    <td style="vertical-align: middle">
+                        <!--<a ui-sref="root.danhgia({kyDanhGiaId:kyDanhGia.Id,BoTieuChiId:item.Id})">{{item.Name}}</a>-->
+                        <a style="cursor: pointer;" ui-sref="root.thongke1({kyDanhGiaId:kyDanhGia.Id,BoTieuChiId:item.Id})" ng-click="$dismiss()">{{item.Name}}</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

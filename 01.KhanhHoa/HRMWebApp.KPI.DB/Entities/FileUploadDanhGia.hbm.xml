@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="HRMWebApp.KPI.DB" namespace="HRMWebApp.KPI.DB">
+  <class name="HRMWebApp.KPI.DB.Entities.FileUploadDanhGia, HRMWebApp.KPI.DB" table="FileUploadDanhGia">
+    <id name="Id" column="Oid"></id>
+    <property name="FileName" column="FileName"></property>
+    <property name="DuoiFile" column="DuoiFile"></property>
+    <property name="NgayUpload" column="NgayUpload"></property>
+    <property name="SizeFile" column="SizeFile"></property>
+    <property name="UrlFile" column="UrlFile"></property>
+  </class>
+</hibernate-mapping>

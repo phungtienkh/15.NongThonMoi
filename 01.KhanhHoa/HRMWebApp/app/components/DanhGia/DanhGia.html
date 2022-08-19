@@ -1,0 +1,215 @@
+﻿<style>
+    .page-body .container-fluid {
+        font-family: 'Times New Roman' !important;
+        font-size: 12pt;
+    }
+
+    .table > thead > tr > th,
+    .table > tbody > tr > th,
+    .table > tfoot > tr > th,
+    .table > thead > tr > td,
+    .table > tbody > tr > td,
+    .table > tfoot > tr > td {
+        vertical-align: middle;
+        border: 1px solid #ccc;
+    }
+
+    .table > thead:first-child > tr:first-child > th {
+        border-top: 1px solid #ccc;
+    }
+
+    .table > thead:first-child > tr > th {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    td > table td {
+        border: 1px solid #ccc;
+        border-right: 0 !important;
+    }
+
+        td > table td:first-child {
+            border-left: 0 !important;
+        }
+
+    td > table tr:first-child td {
+        border-top: 0 !important;
+    }
+
+    td > table tr:last-child td {
+        border-bottom: 0 !important;
+    }
+
+    .overlay {
+        display: table;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        background-color: white;
+        z-index: 2;
+    }
+
+    .inner {
+        font-family: sans-serif;
+        font-size: 18px;
+        display: table-cell;
+        vertical-align: middle;
+        text-align: center;
+    }
+</style>
+<script>
+
+
+</script>
+<div class="widget">
+    <div class="widget-header bordered-bottom bordered-blue">
+
+    </div>
+
+    <div class="widget-body">
+        <div class="overlay" loading>
+            <div class="inner">
+                <img height="60" src="/Images/loader.gif" /><br />
+                Đang xử lý ...
+            </div>
+        </div>
+        <div style="text-align:center;">
+            <h3 class="title">BẢNG ĐÁNH GIÁ XẾP LOẠI</h3>
+            <h5 class="title" ng-if="boTieuChi.IsHuyenDanhGia && (!boTieuChi.IsXaPhuongDaDanhGia && checkLockXaPhuong())" style="color:red">(Xã/Phường chưa đánh giá!)</h5>
+        </div>
+        <form role="form" class="form-horizontal" novalidate>
+            <div style="font-family:'Times New Roman';font-size:12pt; margin-left:20px;">
+                <div class="row">
+                    <div class="col-md-2 col-sm-2">Xã/Phường</div>
+                    <div class="col-md-9 col-sm-9">{{userDuocDanhGia.DonVi.TenDonVi}}</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 col-sm-2">Kỳ đánh giá</div>
+                    <div class="col-md-9 col-sm-9">
+                        {{kyDanhGia.Name}}
+                    </div>
+                </div>
+                <div class="row" ng-hide="boTieuChi.FileUploadXaPhuong == null || (boTieuChi.IsHuyenDanhGia && !boTieuChi.IsXaPhuongDaDanhGia)">
+                    <div class="col-md-2 col-sm-2"  style="height:100%; vertical-align: middle">File <span ng-if="!boTieuChi.IsXaPhuongDanhGia && boTieuChi.IsXaPhuongDaDanhGia">Xã/Phường</span> đính kèm: </div>
+                    <div class="col-md-9 col-sm-9">
+                        <a class="btn btn-success" style="padding: 0px 5px" ng-show="boTieuChi.FileUploadXaPhuong != null && (boTieuChi.IsXaPhuongDanhGia || boTieuChi.IsXaPhuongDaDanhGia)" ng-href="{{boTieuChi.FileUploadXaPhuong.UrlFile.replace('~', '')}}" target="_blank" download>Tải file đính kèm</a>
+                        <a class="btn btn-success" style="padding: 0px 5px" ng-show="boTieuChi.FileUploadXaPhuong != null && (boTieuChi.IsXaPhuongDanhGia || boTieuChi.IsXaPhuongDaDanhGia)" ng-click="ShowFile(boTieuChi.FileUploadXaPhuong)">Xem file </a>
+                        <a class="btn btn-danger" style="padding: 0px 5px" ng-show="boTieuChi.FileUploadXaPhuong != null && boTieuChi.IsXaPhuongDanhGia && !boTieuChi.IsXaPhuongDaDanhGia" ng-click="DeleteFile(boTieuChi.DanhGiaId)">Xóa file</a>
+                    </div>
+                </div>
+                <div class="row" ng-hide="boTieuChi.FileUploadHuyen == null || (boTieuChi.IsXaPhuongDanhGia && !boTieuChi.IsHuyenDaDanhGia)">
+                    <div class="col-md-2 col-sm-2" style="height:100%; vertical-align: middle">File <span ng-if="!boTieuChi.IsHuyenDanhGia && boTieuChi.IsHuyenDaDanhGia">Huyện</span> đính kèm: </div>
+                    <div class="col-md-9 col-sm-9" style="padding-bottom:5px">
+                        <a class="btn btn-success" style="padding: 0px 5px" ng-show="boTieuChi.FileUploadHuyen != null &&  (boTieuChi.IsHuyenDanhGia || boTieuChi.IsHuyenDaDanhGia)" ng-href="{{boTieuChi.FileUploadHuyen.UrlFile.replace('~', '')}}" target="_blank" download>Tải file đính kèm</a>
+                        <a class="btn btn-success" style="padding: 0px 5px" ng-show="boTieuChi.FileUploadHuyen != null &&  (boTieuChi.IsHuyenDanhGia || boTieuChi.IsHuyenDaDanhGia)" ng-click="ShowFile(boTieuChi.FileUploadHuyen)">Xem file </a>
+                        <a class="btn btn-danger" style="padding: 0px 5px" ng-show="boTieuChi.FileUploadHuyen != null &&  boTieuChi.IsHuyenDanhGia && !boTieuChi.IsHuyenDaDanhGia" ng-click="DeleteFile(boTieuChi.DanhGiaId)">Xóa file</a>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <button style="margin-left: 10px" ng-click="exportTableToExcel('danhGiaTable', kyDanhGia.Name)" class='btn btn-labeled btn-success'><i class='btn-label fa fa-file-excel-o'></i>Xuất excel</button>
+
+            <span ng-show="boTieuChi.IsXaPhuongDanhGia && !boTieuChi.IsXaPhuongDaDanhGia && checkLockXaPhuong()" class="btn btn-labeled btn-success fileinput-button">
+                <i class="btn-label glyphicon glyphicon-plus"></i>
+                <span>Thêm file giải trình</span>
+                <input id="themfileXaPhuong" type="file" name="files">
+            </span>
+            <div style="margin-top: 10px; display:none" id="div_files;"></div>
+            
+
+            <span ng-show="boTieuChi.IsHuyenDanhGia && !boTieuChi.IsHuyenDaDanhGia && (!checkLockXaPhuong() || boTieuChi.IsXaPhuongDaDanhGia)"  class="btn btn-labeled btn-success fileinput-button">
+                <i class="btn-label glyphicon glyphicon-plus"></i>
+                <span>Thêm file giải trình(Huyện)</span>
+                <input id="themfileHuyen" type="file" name="files">
+            </span>
+            
+
+            <div id="danhGiaTable">
+                <div ng-repeat="nhomTieuChi in boTieuChi.NhomTieuChis | orderBy:'STT'">
+                    <span style="font-weight: bold !important; font-size: 26px">{{nhomTieuChi.Name}}</span>
+                    <table class="table" border="1" style="border-color: initial;">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" style="width:50px;">TT</th>
+                                <th rowspan="2" style="width:80px;">Tên tiêu chí</th>
+                                <th rowspan="2">Nội dung tiêu chí</th>
+                                <th rowspan="2" style="width:100px;">Mô tả</th>
+                                <th rowspan="2" style="width:100px;">Chỉ tiêu chung</th>
+                                <th style="width:100px;">Chỉ tiêu theo vùng</th>
+                                <th rowspan="2" style="width:120px;">Số liệu</th>
+                                <th rowspan="2" style="width:100px;">Xã/Phường đánh giá</th>
+                                <th rowspan="2" style="width:100px;">Huyện đánh giá</th>
+                                <th rowspan="2" style="width:120px;">Huyện ghi chú</th>
+                            </tr>
+                            <tr>
+                                <th>Xã/Phường</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="tieuChi in nhomTieuChi.TieuChis | orderBy:'STT'">
+                                <td style="width:50px; text-align: center; vertical-align: middle" id="tc{{tieuChi.STT}}">{{tieuChi.STT}}</td>
+                                <td style="width:80px; text-align: center; vertical-align: middle">{{tieuChi.Name}}</td>
+                                <td colspan="8" style="padding: 0px">
+                                    <table id="nd{{tieuChi.STT}}" border="1" style="width:100%;background-color:white; text-align:center; vertical-align:middle;border:none;border-color: initial">
+                                        <tbody>
+                                            <tr ng-repeat="noiDung in tieuChi.NoiDungTieuChis | orderBy:'STT'">
+                                                <td style="text-align:justify;padding:5px">
+                                                    {{noiDung.Name}}
+                                                </td>
+                                                <td style="width:100px;padding:5px">
+                                                    {{noiDung.MoTa}}
+                                                </td>
+                                                <td style="width:100px;padding:5px; text-align: center; vertical-align: middle">
+                                                    {{noiDung.ChiTieuChung}}
+                                                </td>
+                                                <td style="width:100px;padding:5px; text-align: center; vertical-align: middle">
+                                                    {{noiDung.ChiTieuTheoVung}}
+                                                </td>
+                                                <td style="width:120px;padding:5px">
+                                                    <textarea ng-if="boTieuChi.IsXaPhuongDanhGia && !boTieuChi.IsXaPhuongDaDanhGia && checkLockXaPhuong()" style="margin-top:5px;width:109px;height:100%" ng-model="noiDung.SoLieu" />
+                                                    <span ng-if="!boTieuChi.IsXaPhuongDanhGia || boTieuChi.IsXaPhuongDaDanhGia || !checkLockXaPhuong()" style="white-space: pre-line;">{{noiDung.SoLieu}}</span>
+                                                </td>
+                                                <td style="width:100px;padding:5px; text-align: center; vertical-align: middle">
+                                                    <div style="text-align:left;" ng-if="boTieuChi.IsXaPhuongDanhGia && !boTieuChi.IsXaPhuongDaDanhGia && checkLockXaPhuong()">
+                                                        <div ng-repeat="item in danhMucDanhGia">
+                                                            <input type="radio" ng-value="item.Id" ng-model="noiDung.XaPhuongDanhGia" />{{item.Name}}
+                                                        </div>
+                                                    </div>
+                                                    <span ng-if="!boTieuChi.IsXaPhuongDanhGia || boTieuChi.IsXaPhuongDaDanhGia || !checkLockXaPhuong()" style="white-space: pre-line;">{{getDanhMucDanhGiaName(noiDung.XaPhuongDanhGia)}}</span>
+                                                </td>
+                                                <td style="width:100px;padding:5px; text-align: center; vertical-align: middle">
+                                                    <div style="text-align:left;" ng-if="boTieuChi.IsHuyenDanhGia && !boTieuChi.IsHuyenDaDanhGia && (boTieuChi.IsXaPhuongDaDanhGia || !checkLockXaPhuong())">
+                                                        <div ng-repeat="item in danhMucDanhGia">
+                                                            <input type="radio" ng-value="item.Id" ng-model="noiDung.HuyenDanhGia" />{{item.Name}}
+                                                        </div>
+                                                    </div>
+                                                    <span ng-if="!boTieuChi.IsHuyenDanhGia || boTieuChi.IsHuyenDaDanhGia || (!boTieuChi.IsXaPhuongDaDanhGia && checkLockXaPhuong()) " style="white-space: pre-line;">{{getDanhMucDanhGiaName(noiDung.HuyenDanhGia)}}</span>
+                                                </td>
+                                                <td style="width:120px;padding:5px">
+                                                    <textarea ng-if="boTieuChi.IsHuyenDanhGia && !boTieuChi.IsHuyenDaDanhGia && (boTieuChi.IsXaPhuongDaDanhGia || !checkLockXaPhuong())" style="margin-top:5px;width:109px;height:100%" ng-model="noiDung.HuyenGhiChu" />
+                                                    <span ng-if="!boTieuChi.IsHuyenDanhGia || boTieuChi.IsHuyenDaDanhGia || (!boTieuChi.IsXaPhuongDaDanhGia && checkLockXaPhuong())" style="white-space: pre-line;">{{noiDung.HuyenGhiChu}}</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br />
+                </div>
+            </div>
+            <div style="display: flow-root;" ng-if="!boTieuChi.IsHuyenDanhGia || boTieuChi.IsXaPhuongDaDanhGia || (!checkLockXaPhuong() && boTieuChi.IsHuyenDanhGia)">
+                <div style="float: right" ng-if="(boTieuChi.IsXaPhuongDanhGia && !boTieuChi.IsXaPhuongDaDanhGia && checkLockXaPhuong()) || (boTieuChi.IsHuyenDanhGia && !boTieuChi.IsHuyenDaDanhGia)">
+                    <button style="margin-left: 10px;" ng-click='Save(false)' class='btn btn-labeled btn-success'><i class='btn-label fa fa-save'></i>  Lưu</button>
+                    <button style="margin-left: 10px;" ng-click='Save(true)' class='btn btn-labeled btn-success'><i class='btn-label fa fa-save'></i>  Lưu và khóa</button>
+                </div>
+                <div ng-if="boTieuChi.IsHuyenDanhGia && (boTieuChi.IsXaPhuongDaDanhGia || boTieuChi.IsHuyenDaDanhGia)">
+                    <button style="margin-left: 10px;" ng-click='HuyKhoa()' class='btn btn-labeled btn-danger'><i class='btn-label fa fa-times'></i>  Hủy khóa</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

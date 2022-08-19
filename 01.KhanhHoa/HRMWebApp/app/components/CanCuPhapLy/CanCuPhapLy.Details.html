@@ -1,0 +1,24 @@
+﻿<md-content layout-padding="">
+    <form class="form-horizontal" name="BoTieuChiForm" role="form" novalidate>
+        <div class="modal-header">
+            <h3 class="modal-title" ng-show="Obj == null">Thêm mới</h3>
+            <h3 class="modal-title" ng-hide="Obj == null">Chỉnh sửa</h3>
+        </div>
+        <div class="modal-body" style="display: flow-root;">
+            <div class="col-md-6 col-12">
+                <textarea style="width:100%" required="" placeholder="Nội dung" name="NoiDung" ng-model="Obj.NoiDung"></textarea>
+            </div>
+            <div class="col-md-6 col-12">
+                <span class="btn btn-labeled btn-success fileinput-button">
+                    <i class="btn-label glyphicon glyphicon-plus"></i>
+                    <span>Thêm file</span>
+                    <input id="themFile" type="file" name="files">
+                </span>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" style="cursor:pointer" ng-click="save()" ng-disabled="ChiTietDanhGiaForm.$invalid">Save</button>
+            <button class="btn btn-warning" style="cursor:pointer" ng-click="$dismiss()">Cancel</button>
+        </div>
+    </form>
+</md-content>

@@ -1,0 +1,22 @@
+﻿<div class="widget">
+    <div class="widget-header bg-themeprimary">
+        <span class="widget-caption">Kỳ đánh giá</span>
+    </div>
+    <div class="widget-body" style="display: flow-root;">
+        <div style="float: right">
+            Năm: 
+            <select ng-options="nam as nam for nam in namList" ng-model="nam" ng-change="GetKyDanhGia()"></select>
+        </div>
+        <ul style="line-height: 30px;">
+            <li ng-if="$root.session.WebGroupId == $root.MANAGER.WEBGROUP_XAPHUONG" ng-repeat="kyDanhGia in kyDanhGiaList">
+                <a style="cursor:pointer" ng-click="ShowBoTieuChi(kyDanhGia)">{{kyDanhGia.Name}}</a>
+                <!--<a ui-sref="root.danhgia({kyDanhGiaId:kyDanhGia.Id})">{{kyDanhGia.Name}}</a>-->
+            </li>
+        </ul>
+        <ul style="line-height: 30px;">
+            <li ng-if="$root.session.WebGroupId != $root.MANAGER.WEBGROUP_XAPHUONG" ng-repeat="kyDanhGia in kyDanhGiaList">
+                <a href="#" style="cursor:pointer" ng-click="detail(kyDanhGia)">{{kyDanhGia.Name}}</a>
+            </li>
+        </ul>
+    </div>
+</div>

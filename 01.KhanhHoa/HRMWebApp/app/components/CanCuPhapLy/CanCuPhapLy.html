@@ -1,0 +1,46 @@
+﻿<style>
+    .k-state-selected {
+        color: black !important;
+        background-color: lightblue !important;
+    }
+</style>
+<div class="widget">
+    <div class="widget-header bordered-bottom bordered-blue">
+        <span style="padding-right:10px" class="widget-caption">Căn cứ pháp lý</span>
+    </div>
+    <div class="widget-body">
+        <fieldset  ng-show="IsAdmin">
+            <legend></legend>
+            <div class="row">
+                <div class="col-md-6 col-12">
+                    <textarea style="width:100%" required="" placeholder="Nội dung" name="NoiDung" ng-model="Obj.NoiDung"></textarea>
+                </div>
+                <div class="col-md-6 col-12">
+                    <span class="btn btn-labeled btn-success fileinput-button">
+                        <i class="btn-label glyphicon glyphicon-plus"></i>
+                        <span>Thêm file</span>
+                        <input id="themFile" type="file" name="files">
+                    </span>
+                    <span ng-if="HaveFile == true">
+                        <span>{{fileShow}}</span>
+                    </span>
+                    <button class="btn btn-labeled btn-success" style="float:right; margin-right:5px" ng-hide="Obj.Id != null" ng-click="Save(null)" ng-disabled="waitSave">
+                        <i class="btn-label glyphicon glyphicon-plus"></i>
+                        <span>Thêm mới</span>
+                    </button>
+
+                    <button class="btn btn-labeled btn-success" style="float:right; margin-right:5px" ng-show="Obj.Id != null" ng-click="Save(Obj.Id)" ng-disabled="waitSave">
+                        <i class="btn-label glyphicon glyphicon-floppy-save"></i>
+                        <span>Lưu chỉnh sửa</span>
+                    </button>
+                </div>
+            </div>
+        </fieldset>
+        <hr style="margin-top:0px"/>
+        <div class="table-grid-tree" kendo-treelist="grid" options="GridCanCuPhapLuatOptions" k-data-source="GridCanCuPhapLuatData"></div>
+
+    </div>
+    <div class="widget-header">
+
+    </div>
+</div>

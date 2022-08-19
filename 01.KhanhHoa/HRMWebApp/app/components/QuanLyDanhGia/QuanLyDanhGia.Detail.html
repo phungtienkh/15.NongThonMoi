@@ -1,0 +1,39 @@
+﻿<div class="modal-header">
+    <h3 class="modal-title">Đánh giá {{kyDanhGia.Name}}</h3>
+</div>
+<div class="modal-body">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Xã/Phường</th>
+                <th>Thời gian Xã/Phường đánh giá</th>
+                <th>Thời gian Huyện đánh giá</th>
+                <th width="350px"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="(index, user) in users | orderBy: 'DonVi.TenDonVi'">
+                <td style="vertical-align: middle">
+                    {{index + 1}}
+                </td>
+                <td style="vertical-align: middle">
+                    <a style="cursor:pointer" ng-if="user.XaDaKhoa || user.HuyenDaKhoa" ng-click="detail(kyDanhGia,user.Id)">{{user.DonVi.TenDonVi}}</a>
+                    <span style="cursor: pointer;" ng-if="!user.XaDaKhoa && !user.HuyenDaKhoa" title="Đơn vị chưa đánh giá">{{user.DonVi.TenDonVi}}</span>
+                </td>
+                <td>
+                    <span ng-if="user.XaDaKhoa">{{user.NgayXaKhoa}}</span>
+                </td>
+                <td>
+                    <span ng-if="user.HuyenDaKhoa">{{user.NgayHuyenKhoa}}</span>
+                </td>
+                <td style="text-align:right">
+                    <button ng-disabled="!user.XaDaKhoa" style="margin-left: 10px" ng-click="Unlock(user.Id, 1)" class='btn btn-success'>Mở khóa cấp Xã</button>
+                    <button ng-disabled="!user.HuyenDaKhoa" style="margin-left: 10px" ng-click="Unlock(user.Id, 2)" class='btn btn-success'>Mở khóa cấp Huyện</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="modal-footer">
+</div>

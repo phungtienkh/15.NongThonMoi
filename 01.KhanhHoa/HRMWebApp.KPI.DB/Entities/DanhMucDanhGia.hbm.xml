@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="HRMWebApp.KPI.DB" namespace="HRMWebApp.KPI.DB">
+  <class name="HRMWebApp.KPI.DB.Entities.DanhMucDanhGia, HRMWebApp.KPI.DB" table="DanhMucDanhGia">
+    <id name="Id" column="Oid"></id>
+    <property name="Name" column="Name"></property>
+  </class>
+</hibernate-mapping>

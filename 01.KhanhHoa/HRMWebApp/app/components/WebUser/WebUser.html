@@ -1,0 +1,66 @@
+﻿<div class="widget">
+    <div class="widget-header bg-themeprimary">
+        <span class="widget-caption">Quản lý user</span>
+    </div>
+    <div class="widget-body">
+        <button style="float:right;" ng-click="New()" class="btn btn-label btn-primary">
+            <i class="fa fa-plus"></i>
+            <span>Thêm tài khoản</span>
+        </button>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Tên tài khoản</th>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Đơn vị</th>
+                    <th>Loại tài khoản</th>
+                    <th>Hoạt động</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in list">
+                    <td>
+                        {{item.UserName}}
+                    </td>
+                    <td>
+                        {{item.HoVaTen}}
+                    </td>
+                    <td>
+                        {{item.Email}}
+                    </td>
+                    <td>
+                        {{item.DonVi.TenDonVi}}
+                    </td>
+                    <td>
+                        {{item.WebGroupName}}
+                    </td>
+                    <td>
+                        <input type="checkbox" ng-disabled="true" ng-checked="item.HoatDong == true" />
+                    </td>
+                    <td style='width: 70px;'>
+                        <button ng-click='Edit(item.Id)' class='btn btn-block btn-success btn-xs'><i class='fa fa-pencil'></i>  </button>
+                    </td>
+                    <td style='width: 70px;'>
+                        <button ng-click='Remove(item)' class='btn btn-block btn-danger btn-xs'><i class='fa fa-times'></i>  </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <hr />
+        <fieldset>
+            <legend>Đơn vị</legend>
+            <div style="display:flow-root">
+                <button style="float:right" ng-click="NewDonVi()" class="btn btn-primary">
+                    <i class="fa fa-plus"></i>
+                    Thêm đơn vị
+                </button>
+            </div>
+            <div>
+                <div class="table-grid-tree" kendo-treelist="grid" options="DonViOptions" k-data-source="DonViData"></div>
+            </div>
+        </fieldset>
+    </div>
+</div>

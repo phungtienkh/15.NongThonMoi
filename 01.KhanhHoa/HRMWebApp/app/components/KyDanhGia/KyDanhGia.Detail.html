@@ -1,0 +1,26 @@
+﻿<div class="modal-header">
+    <h3 class="modal-title">Đánh giá {{kyDanhGia.Name}}</h3>
+</div>
+<div class="modal-body">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Xã/Phường</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="(index, user) in users | orderBy: 'DonVi.TenDonVi'">
+                <td>
+                    {{index + 1}}
+                </td>
+                <td>
+                    <!--<a ng-click="$dismiss()" ui-sref="root.danhgia({kyDanhGiaId:kyDanhGia.Id, userId:user.Id})">{{user.DonVi.TenDonVi}}</a>-->
+                    <a style="cursor: pointer;" ng-click="ShowBoTieuChi(kyDanhGia,user.Id)">{{user.DonVi.TenDonVi}}</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="modal-footer">
+</div>

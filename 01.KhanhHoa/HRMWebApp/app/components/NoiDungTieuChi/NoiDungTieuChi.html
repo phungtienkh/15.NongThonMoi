@@ -1,0 +1,67 @@
+﻿<form class="form-horizontal" role="form" novalidate>
+    <div class="modal-header">
+        <h3 class="modal-title">Nội dung tiêu chí</h3>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label for="name" class="col-md-4 control-label">STT</label>
+            <div class="col-md-6">
+                <input type="text" style="width: 60px" class="form-control" required ng-model="obj.STT" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="name" class="col-md-4 control-label">Tên tiêu chí</label>
+            <div class="col-md-6">
+                <textarea type="text" style="min-height:80px" class="form-control" required ng-model="obj.Name"></textarea>
+            </div>
+        </div>
+        <div ng-if="tieuChiId">
+            <button style="float:right;" ng-click="New()" class="btn btn-primary">
+                <i class="fa fa-plus"></i>
+            </button>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>TT</th>
+                        <th>Nội dung tiêu chí</th>
+                        <th>Mô tả</th>
+                        <th>Chỉ tiêu chung</th>
+                        <th>Chỉ tiêu theo vùng</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in list">
+                        <td>
+                            {{item.STT}}
+                        </td>
+                        <td>
+                            {{item.Name}}
+                        </td>
+                        <td>
+                            {{item.MoTa}}
+                        </td>
+                        <td>
+                            {{item.ChiTieuChung}}
+                        </td>
+                        <td>
+                            {{item.ChiTieuTheoVung}}
+                        </td>
+                        <td style='width: 70px;'>
+                            <button ng-click='Edit(item.Id)' class='btn btn-block btn-success btn-xs'><i class='fa fa-pencil'></i>  </button>
+                        </td>
+                        <td style='width: 70px;'>
+                            <button ng-click='Remove(item)' class='btn btn-block btn-danger btn-xs'><i class='fa fa-times'></i>  </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-primary" ng-if="tieuChiId" ng-click="Update()">OK</button>
+        <button class="btn btn-primary" ng-if="!tieuChiId" ng-click="Insert()">OK</button>
+        <button class="btn btn-warning" ng-click="$dismiss()">Hủy</button>
+    </div>
+</form>
