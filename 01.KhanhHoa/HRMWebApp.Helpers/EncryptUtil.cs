@@ -10,6 +10,7 @@ namespace HRMWebApp.Helpers
     {
         private static String Mix(String source)
         {
+            //
             Char[] charsArrayFull = source.ToCharArray();
             Char[] charsArrayFullAfterMix = new char[charsArrayFull.Length];
             int maxIndex = charsArrayFull.Length - 1;
@@ -55,11 +56,9 @@ namespace HRMWebApp.Helpers
             return shortMD5;
         }
 
-
         public static string MakeToken(string publicKey, string secretKey)
         {
             return EncryptUtil.MD5Mix(publicKey ?? "" + secretKey ?? "");
         }
-
     }
 }

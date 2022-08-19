@@ -8,8 +8,8 @@ using HRMWebApp.KPI.DB;
 using NHibernate.Linq;
 using HRMWebApp.Helpers;
 using System.Web.Http;
-using HRMWebApp.Helpers;
 
+using HRMWebApp.Helpers;
 
 namespace HRMWebApp.KPI.Core.Controllers
 {
@@ -20,8 +20,7 @@ namespace HRMWebApp.KPI.Core.Controllers
             return new FilePathResult("~/app/shell.html", "text/html");
         }
 
-
-        public ActionResult ValidateUser(string userName,string password)
+        public ActionResult ValidateUser(string userName, string password)
         {
             WebUser webUser = null;
             SessionManager.DoWorkNoTransaction(session =>
@@ -40,10 +39,8 @@ namespace HRMWebApp.KPI.Core.Controllers
 
         public ActionResult SignOut()
         {
-
             SessionHelper.Data(SessionKey.UserId, null);
             SessionHelper.Data(SessionKey.UserName, null);
-
 
             return new EmptyResult();
         }
@@ -63,8 +60,6 @@ namespace HRMWebApp.KPI.Core.Controllers
             //save the default login details for now
             //loginData.EmailAddress = "admin@rentthatbike.com";
             //loginData.Password = "admin";
-           
-
 
             ViewBag.Redirect = redirect;
             return View();

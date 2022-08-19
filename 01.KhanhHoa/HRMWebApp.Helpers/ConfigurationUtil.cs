@@ -10,6 +10,7 @@ namespace HRMWebApp.Helpers
     {
         public static String ReadAppSetting(string key)
         {
+            // 11
             return WebConfigurationManager.AppSettings[key];
         }
     }
